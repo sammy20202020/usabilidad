@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Solicitud de Equipo - The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+<button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+<!-- Main Content -->
+<main class="flex-1 bg-surface-container-low overflow-x-hidden">
+<div class="pt-24 pb-12 px-6 max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
+<!-- Left Column: Context & Hero -->
+<div class="w-full md:w-5/12 space-y-6">
+<div class="relative h-64 rounded-xl overflow-hidden shadow-2xl">
+                <img class="w-full h-full object-cover grayscale-[0.2]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_HlC3dV7bjHCMk0yXdAtLoA8a6su7lDFZlWrRhThy9Dp7x3qt2urFDZ5lv1_5MKK6u3-Q4w_VaRLGZoOfZRs4WQuGxHJish9K-8Qy4FmlPesQiDIAUv6_zw8Yfx1oZ9dLQdTDIhfS6s0eh1H7ruEwrVv-ztLeoyQzUFZ4-fJHZE01VBSF2lUeqva930dcarmqXVFeodO9D1NGdGr7qxJk0nSK5En9uinLLepbRD3E9plnYw8YJO9y4_u9irvvQGKNGj4ScLWyLlqM"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+                <div class="absolute bottom-6 left-6">
+                    <span class="bg-primary-container text-on-primary-container text-xs font-bold px-2 py-1 rounded mb-2 inline-block">EQUIPMENT LOAN</span>
+                    <h1 class="text-3xl font-extrabold font-headline tracking-tighter leading-none">Solicitar Préstamo de Equipo</h1>
+                </div>
+            </div>
+            
+            <div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-emerald-400">
+                <h3 class="text-primary font-bold mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">info</span>
+                    Protocolo de Seguridad
+                </h3>
+                <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Todo equipo debe ser verificado por el encargado del laboratorio antes de su retiro. La integridad de las herramientas es responsabilidad exclusiva del solicitante durante el periodo de préstamo.
+                </p>
+            </div>
+            
+            <!-- Lab Status Summary - Bento Style -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-surface-container p-4 rounded-lg">
+                    <div class="text-xs text-on-surface-variant mb-1 uppercase tracking-widest">Disponibilidad</div>
+                    <div class="text-2xl font-bold text-primary tracking-tight">84%</div>
+                </div>
+                <div class="bg-surface-container p-4 rounded-lg">
+                    <div class="text-xs text-on-surface-variant mb-1 uppercase tracking-widest">Tiempo Medio</div>
+                    <div class="text-2xl font-bold text-secondary tracking-tight">4.2d</div>
+                </div>
+        </div>
+</div>
+<!-- Right Column: Form -->
+<main class="w-full md:w-7/12">
+            <div class="bg-surface-container p-8 rounded-xl shadow-black/60 shadow-2xl">
+                <form class="space-y-8">
+                    <!-- Laboratory Selection -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Laboratorio de Origen</label>
+                        <div class="relative group">
+                            <select class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 appearance-none focus:outline-none focus:border-primary transition-all duration-300">
+                                <option disabled selected value="">Seleccione un laboratorio</option>
+                                <option>Kinetic Physics Lab A-1</option>
+                                <option>Molecular Biology Hub</option>
+                                <option>Electronics & Prototyping</option>
+                                <option>Advanced Robotics Wing</option>
+                            </select>
+                            <span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Date Range Selection -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Fecha de Préstamo</label>
+                            <div class="relative">
+                                <input class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 focus:outline-none focus:border-primary transition-all duration-300" type="date"/>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Fecha de Devolución</label>
+                            <div class="relative">
+                                <input class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 focus:outline-none focus:border-primary transition-all duration-300" type="date"/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Equipment Reason -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Motivo del Préstamo</label>
+                        <textarea class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 focus:outline-none focus:border-primary transition-all duration-300 resize-none" placeholder="Describa el proyecto o actividad técnica..." rows="4"></textarea>
+                    </div>
+                    
+                    <!-- Policy Warning -->
+                    <div class="p-4 bg-tertiary/10 border border-tertiary/20 rounded-lg flex gap-4">
+                        <span class="material-symbols-outlined text-tertiary shrink-0">warning</span>
+                        <div class="space-y-1">
+                            <p class="text-sm font-bold text-tertiary">Nota Importante sobre Devoluciones</p>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">
+                                El incumplimiento de la fecha de retorno incurrirá en la suspensión temporal de privilegios de préstamo. Equipos dañados deben ser reportados inmediatamente para evitar cargos adicionales.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Submission Actions -->
+                    <div class="flex flex-col md:flex-row items-center gap-4 pt-4">
+                        <button type="button" class="w-full md:flex-1 bg-primary text-on-primary font-bold py-4 rounded-lg flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-[0.98] shadow-lg shadow-primary/20" onclick="window.location.href='my-bookings.html'">
+                            <span>Confirmar Solicitud</span>
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                        <a class="w-full md:w-auto px-8 py-4 border border-outline-variant text-on-surface-variant font-medium rounded-lg hover:bg-surface-container-highest transition-all duration-200 flex items-center justify-center" href="equipment.html">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+</main>
+</div>
+<!-- Footer Stats / Details -->
+<footer class="mt-auto border-t border-outline-variant/10 bg-surface-container-low py-12 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <h4 class="font-headline font-bold text-emerald-400 mb-4">Kinetic Laboratory v1.0</h4>
+                <p class="text-on-surface-variant text-sm">Sistema centralizado para la gestión de recursos de investigación de alta precisión.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-on-surface mb-4">Soporte Técnico</h4>
+                <ul class="text-sm text-on-surface-variant space-y-2">
+                    <li class="flex items-center gap-2 hover:text-emerald-400 cursor-pointer transition-colors"><span class="material-symbols-outlined text-base">help_outline</span> Centro de Ayuda</li>
+                    <li class="flex items-center gap-2 hover:text-emerald-400 cursor-pointer transition-colors"><span class="material-symbols-outlined text-base">mail</span> Contactar Administrador</li>
+                </ul>
+            </div>
+            <div class="flex flex-col items-end justify-center">
+                <div class="text-right">
+                    <div class="text-xs text-on-surface-variant font-medium mb-1">PROYECTO ACTIVO</div>
+                    <div class="text-lg font-extrabold tracking-tighter text-on-surface uppercase">NVIDIA-OMNIVERSE-ALPHA</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/roleNavigation.js"></script>
+</body>
+</html>

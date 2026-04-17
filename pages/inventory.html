@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Inventario General - The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .signature-button {
+            background: linear-gradient(135deg, #69f6b8 0%, #06b77f 100%);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+<button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+<!-- Main Content -->
+<main class="flex-1 bg-surface-container-low p-6 md:p-10 overflow-x-hidden">
+            <!-- Header Section -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-extrabold tracking-tighter text-on-surface mb-2">Inventario General</h1>
+                        <p class="text-on-surface-variant text-sm font-body">Manage and monitor precision equipment status across all laboratory sectors.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="bg-primary hover:bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-bold text-sm transition-all active:scale-95 flex items-center gap-2" onclick="window.location.href='equipment-form.html'">
+                            <span class="material-symbols-outlined">add</span>
+                            Registrar Nuevo Equipo
+                        </button>
+                        <button class="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-emerald-400/30 text-emerald-400 hover:bg-emerald-400/5 transition-all font-semibold text-sm">
+                            <span class="material-symbols-outlined">download</span>
+                            Export Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Summary Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <!-- Total Equipment -->
+                <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-emerald-400/20 transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-neutral-800 rounded-lg text-neutral-400 group-hover:text-emerald-400 transition-colors">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                        </div>
+                        <span class="text-[10px] text-neutral-500 font-bold uppercase tracking-widest">Global Status</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-on-surface mb-1">1,284</h3>
+                    <p class="text-sm text-on-surface-variant font-medium">Total Equipment Units</p>
+                </div>
+                
+                <!-- Available -->
+                <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-emerald-400/20 transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        </div>
+                        <span class="text-[10px] text-primary/70 font-bold uppercase tracking-widest">Operational</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-primary mb-1">942</h3>
+                    <p class="text-sm text-on-surface-variant font-medium">Available for Booking</p>
+                </div>
+                
+                <!-- Loaned -->
+                <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-secondary/20 transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sync_alt</span>
+                        </div>
+                        <span class="text-[10px] text-secondary/70 font-bold uppercase tracking-widest">In Use</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-secondary mb-1">267</h3>
+                    <p class="text-sm text-on-surface-variant font-medium">Currently Loaned</p>
+                </div>
+                
+                <!-- Maintenance -->
+                <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-tertiary/20 transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">build</span>
+                        </div>
+                        <span class="text-[10px] text-tertiary/70 font-bold uppercase tracking-widest">Restricted</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-tertiary mb-1">75</h3>
+                    <p class="text-sm text-on-surface-variant font-medium">Under Maintenance</p>
+                </div>
+            </div>
+            
+            <!-- Table Section -->
+            <div class="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
+                <!-- Table Filters -->
+                <div class="p-4 border-b border-outline-variant/10 flex flex-wrap gap-4 items-center justify-between">
+                    <div class="flex gap-2">
+                        <button class="px-4 py-1.5 rounded-full bg-emerald-400 text-on-primary-container text-xs font-bold transition-all">All</button>
+                        <button class="px-4 py-1.5 rounded-full bg-neutral-800 text-on-surface-variant text-xs font-medium hover:bg-neutral-700 transition-all">Optics</button>
+                        <button class="px-4 py-1.5 rounded-full bg-neutral-800 text-on-surface-variant text-xs font-medium hover:bg-neutral-700 transition-all">Analysis</button>
+                        <button class="px-4 py-1.5 rounded-full bg-neutral-800 text-on-surface-variant text-xs font-medium hover:bg-neutral-700 transition-all">Storage</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center text-xs text-on-surface-variant gap-2 border border-outline-variant/20 px-3 py-1.5 rounded-lg">
+                            <span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filters
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Table Content -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-neutral-900/50">
+                                <th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Equipment ID</th>
+                                <th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Equipment Name</th>
+                                <th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Category</th>
+                                <th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Status</th>
+                                <th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Last Check</th>
+                                <th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/10">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-neutral-800/30 transition-colors group">
+                                <td class="px-6 py-4">
+                                    <span class="text-sm font-mono text-emerald-400 font-bold">#OP-4829</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded bg-neutral-800 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-neutral-400">magnification_small</span>
+                                        </div>
+                                        <span class="text-sm font-semibold text-on-surface">Digital Electron Microscope X1</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="text-xs text-on-surface-variant bg-neutral-800 px-2 py-1 rounded">Precision Optics</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[10px] font-bold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                        AVAILABLE
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="text-xs text-on-surface-variant italic">24 Oct, 2023</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="p-2 text-neutral-500 hover:text-emerald-400 hover:bg-emerald-400/10 rounded transition-all">
+                                        <span class="material-symbols-outlined text-sm">edit</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Mobile Bottom Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 glass-panel border-t border-neutral-800/50 flex items-center justify-around z-50">
+        <a class="flex flex-col items-center gap-1 text-emerald-400" href="dashboard.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="text-[10px] font-bold">Dash</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-neutral-500" href="laboratories.html">
+            <span class="material-symbols-outlined">biotech</span>
+            <span class="text-[10px]">Labs</span>
+        </a>
+        <div class="-mt-8">
+            <button class="w-12 h-12 signature-button rounded-full shadow-lg shadow-emerald-400/20 flex items-center justify-center text-on-primary-fixed">
+                <span class="material-symbols-outlined">add</span>
+            </button>
+        </div>
+        <a class="flex flex-col items-center gap-1 text-neutral-500" href="#">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="text-[10px]">Stock</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-neutral-500" href="#">
+            <span class="material-symbols-outlined">settings</span>
+    
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/roleNavigation.js"></script>
+</body>
+</html>

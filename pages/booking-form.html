@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Booking Form | The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .primary-glow-button {
+            background: linear-gradient(135deg, #69f6b8 0%, #10b981 100%);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #69f6b8 !important;
+            box-shadow: 0 0 0 2px rgba(105, 246, 184, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+<button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+
+<div class="min-h-screen pt-16">
+
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+
+<!-- Content Canvas -->
+    <main class="pt-24 pb-12 px-4 md:px-8 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Lab Info & Stepper -->
+        <div class="lg:col-span-4 space-y-6">
+            <!-- Lab Info Card -->
+            <div class="bg-surface-container-low rounded-xl overflow-hidden shadow-2xl">
+                <div class="h-40 w-full relative">
+                    <img alt="Organic Chemistry Lab" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN_VgFrUjAdqso9zg1MAyl5647AwZv7htDWlmag_wgDJkyF0rPJjBeHKRMYJSA1ooqnWxwUvbIQSG9bx7tCnrjr2ExrZNdPLfTjRWwshg0ixri_89_rVTdC3pZJny-vodd5eClcCgvD6XZSk09C5vOw4icL0T7h0AtFdMgELNmc6WA07jTbR7NMuBQV3QPcYPHKralnzK55EAgz66VDIdPXm3HCKumvsuGTR5JahaZ155LDmQ5OZMGKl5oOND65-7jaHpKB4uGrSxa"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+                    <div class="absolute bottom-4 left-4">
+                        <span class="inline-block px-2 py-1 rounded bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider mb-2">Available</span>
+                        <h2 class="font-headline font-bold text-xl text-on-surface">Organic Chemistry</h2>
+                    </div>
+                </div>
+                <div class="p-4 space-y-3">
+                    <div class="flex items-center gap-3 text-on-surface-variant text-sm">
+                        <span class="material-symbols-outlined text-secondary text-[18px]">location_on</span>
+                        <span>Sector C · Floor 2 · Lab 204</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-on-surface-variant text-sm">
+                        <span class="material-symbols-outlined text-secondary text-[18px]">groups</span>
+                        <span>Capacity: 24 Students</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-on-surface-variant text-sm">
+                        <span class="material-symbols-outlined text-secondary text-[18px]">biotech</span>
+                        <span>Advanced Spectrometry available</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stepper Component -->
+            <div class="bg-surface-container rounded-xl p-6 border border-outline-variant/10">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-6">Booking Progress</h3>
+                <div class="space-y-6 relative">
+                    <!-- Step 1 -->
+                    <div class="flex items-center gap-4 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-sm shadow-[0_0_15px_rgba(105,246,184,0.3)]">1</div>
+                        <div class="flex flex-col">
+                            <span class="text-on-surface font-semibold text-sm">Datos</span>
+                            <span class="text-on-surface-variant text-[11px]">Primary request details</span>
+                        </div>
+                    </div>
+                    <!-- Connector -->
+                    <div class="absolute left-4 top-8 bottom-16 w-[2px] bg-outline-variant/20 -z-0"></div>
+                    <!-- Step 2 -->
+                    <div class="flex items-center gap-4 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant flex items-center justify-center font-bold text-sm">2</div>
+                        <div class="flex flex-col">
+                            <span class="text-on-surface-variant font-semibold text-sm">Horario</span>
+                            <span class="text-on-surface-variant/50 text-[11px]">Time and slot selection</span>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex items-center gap-4 relative z-10">
+                        <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant flex items-center justify-center font-bold text-sm">3</div>
+                        <div class="flex flex-col">
+                            <span class="text-on-surface-variant font-semibold text-sm">Confirmar</span>
+                            <span class="text-on-surface-variant/50 text-[11px]">Final verification</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right: Form Section -->
+        <div class="lg:col-span-8 bg-surface-container rounded-xl p-8 shadow-2xl relative overflow-hidden">
+            <!-- Subtle background accent -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="mb-10">
+                <h1 class="font-headline font-extrabold text-3xl tracking-tight text-on-surface mb-2">Reserve Lab Space</h1>
+                <p class="text-on-surface-variant max-w-md">Complete the technical requirements for your laboratory session. All fields marked with * are mandatory for verification.</p>
+            </div>
+            <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Propósito -->
+                <div class="md:col-span-2">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-primary mb-2">Propósito de la reserva *</label>
+                    <select class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface appearance-none focus:border-primary transition-all" required>
+                        <option>Práctica de pregrado</option>
+                        <option>Investigación avanzada</option>
+                        <option>Taller de experimentación</option>
+                        <option>Examen práctico</option>
+                    </select>
+                </div>
+                
+                <!-- Fecha -->
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Fecha *</label>
+                    <input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface focus:border-primary transition-all" type="date" required/>
+                </div>
+                
+                <!-- Nº Estudiantes -->
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Nº de estudiantes *</label>
+                    <input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary transition-all" placeholder="Max 24" type="number" min="1" max="24" required/>
+                </div>
+                
+                <!-- Hora Inicio -->
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Hora inicio *</label>
+                    <input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface focus:border-primary transition-all" type="time" required/>
+                </div>
+                
+                <!-- Hora Fin -->
+                <div class="space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Hora fin *</label>
+                    <input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface focus:border-primary transition-all" type="time" required/>
+                </div>
+                
+                <!-- Descripción -->
+                <div class="md:col-span-2">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Descripción de la práctica *</label>
+                    <textarea class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary transition-all resize-none" placeholder="Especifique los reactivos y equipos especiales requeridos..." rows="4" required></textarea>
+                </div>
+                
+                <!-- Actions -->
+                <div class="md:col-span-2 flex items-center justify-end gap-4 mt-8 pt-8 border-t border-outline-variant/10">
+                    <button type="button" class="px-6 py-3 text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors" onclick="window.location.href='laboratories.html'">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="primary-glow-button px-10 py-3 rounded-lg text-on-primary-fixed font-bold text-sm shadow-xl hover:scale-[1.02] transition-transform flex items-center gap-2">
+                        Continuar
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/booking.js"></script>
+    <script src="../js/roleNavigation.js"></script>
+</body>
+</html>

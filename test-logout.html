@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Logout</title>
+    <style>
+        body { background: #0e0e0e; color: white; padding: 20px; font-family: Arial; }
+        button { background: #69f6b8; color: black; padding: 10px 20px; border: none; cursor: pointer; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Test Logout Function</h1>
+    
+    <h2>Botón de Logout (Método 1):</h2>
+    <button onclick="localStorage.clear(); window.location.href='index.html';">
+        LOGOUT - Método 1
+    </button>
+    
+    <h2>Botón de Logout (Método 2):</h2>
+    <button onclick="localStorage.removeItem('labSystemUser'); window.location.href='index.html';">
+        LOGOUT - Método 2
+    </button>
+    
+    <h2>Ver localStorage actual:</h2>
+    <button onclick="alert(localStorage.getItem('labSystemUser'));">
+        Ver Usuario Guardado
+    </button>
+    
+    <h2>Establecer usuario de prueba:</h2>
+    <button onclick="localStorage.setItem('labSystemUser', JSON.stringify({name: 'Test User'})); alert('Usuario guardado');">
+        Guardar Usuario Test
+    </button>
+    
+    <h2>Ir al login:</h2>
+    <button onclick="window.location.href='index.html';">
+        Ir a Login
+    </button>
+
+</body>
+</html>

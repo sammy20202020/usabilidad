@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Reportes de Uso - The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+<button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+        <!-- Header Section -->
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold font-headline text-on-surface tracking-tighter mb-2">Reportes de Uso</h1>
+                    <p class="text-on-surface-variant max-w-xl">Analiza estadísticas de uso de laboratorios y supervisa la utilización eficiente de recursos.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="bg-primary hover:bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-bold text-sm transition-all active:scale-95 flex items-center gap-2">
+                        <span class="material-symbols-outlined">download</span>
+                        Exportar Reporte
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Summary Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-2xl">biotech</span>
+                        </div>
+                        <span class="text-xs text-primary font-bold">+12%</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-on-surface mb-1">1,247</h3>
+                    <p class="text-sm text-on-surface-variant">Reservas Totales (Mes)</p>
+                </div>
+                
+                <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary text-2xl">schedule</span>
+                        </div>
+                        <span class="text-xs text-secondary font-bold">87%</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-on-surface mb-1">856</h3>
+                    <p class="text-sm text-on-surface-variant">Horas de Uso (Semana)</p>
+                </div>
+                
+                <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-tertiary/10 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-tertiary text-2xl">inventory_2</span>
+                        </div>
+                        <span class="text-xs text-tertiary font-bold">94%</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-on-surface mb-1">1,084</h3>
+                    <p class="text-sm text-on-surface-variant">Equipos Utilizados</p>
+                </div>
+                
+                <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-error/10 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-error text-2xl">groups</span>
+                        </div>
+                        <span class="text-xs text-error font-bold">+8%</span>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-on-surface mb-1">342</h3>
+                    <p class="text-sm text-on-surface-variant">Usuarios Activos</p>
+                </div>
+            </div>
+            
+            <!-- Usage by Laboratory -->
+            <div class="bg-surface-container rounded-xl overflow-hidden mb-8">
+                <div class="p-6 border-b border-outline-variant/10">
+                    <h2 class="text-xl font-bold font-headline">Uso por Laboratorio</h2>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Lab Central - Química</span>
+                                <span class="text-sm text-primary font-bold">92%</span>
+                            </div>
+                            <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Bio-Med A - Biología</span>
+                                <span class="text-sm text-secondary font-bold">78%</span>
+                            </div>
+                            <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                <div class="h-full bg-secondary rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Análisis III - Física</span>
+                                <span class="text-sm text-tertiary font-bold">65%</span>
+                            </div>
+                            <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                <div class="h-full bg-tertiary rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="flex-1">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Cultivos IV - Microbiología</span>
+                                <span class="text-sm text-error font-bold">54%</span>
+                            </div>
+                            <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                <div class="h-full bg-error rounded-full" style="width: 54%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="bg-surface-container rounded-xl overflow-hidden">
+                <div class="p-6 border-b border-outline-variant/10">
+                    <h2 class="text-xl font-bold font-headline">Actividad Reciente</h2>
+                </div>
+                <div class="divide-y divide-outline-variant/10">
+                    <div class="p-6 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary">event_available</span>
+                            </div>
+                            <div>
+                                <p class="font-medium">Reserva de Lab Central por Dr. Martínez</p>
+                                <p class="text-sm text-on-surface-variant">Hace 2 horas</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-primary font-bold">Completada</span>
+                    </div>
+                    
+                    <div class="p-6 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary">inventory_2</span>
+                            </div>
+                            <div>
+                                <p class="font-medium">Solicitud de Equipo por Carlos López</p>
+                                <p class="text-sm text-on-surface-variant">Hace 4 horas</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-secondary font-bold">Pendiente</span>
+                    </div>
+                    
+                    <div class="p-6 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-tertiary/10 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-tertiary">build</span>
+                            </div>
+                            <div>
+                                <p class="font-medium">Mantenimiento de Microscopio registrado</p>
+                                <p class="text-sm text-on-surface-variant">Hace 6 horas</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-tertiary font-bold">En Progreso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+    
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/roleNavigation.js"></script>
+</body>
+</html>

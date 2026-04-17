@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Registro de Mantenimiento - The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px -3px rgba(105, 246, 184, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+<button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+<!-- Main Content -->
+<main class="flex-1 bg-surface-container-low p-6 md:p-10 overflow-x-hidden">
+        <!-- Header Section -->
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold font-headline text-on-surface tracking-tighter mb-2">Registro de Mantenimiento</h1>
+                    <p class="text-on-surface-variant max-w-xl">Gestiona y registra el mantenimiento preventivo y correctivo de equipos de laboratorio.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="bg-primary hover:bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-bold text-sm transition-all active:scale-95 flex items-center gap-2" onclick="window.location.href='maintenance-form.html'">
+                        <span class="material-symbols-outlined">add</span>
+                        Nuevo Registro
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-2 mb-10 overflow-x-auto pb-2 scrollbar-hide">
+                <button class="px-5 py-1.5 rounded-full bg-primary-container text-on-primary-container text-xs font-bold transition-all">Todos</button>
+                <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Preventivo</button>
+                <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Correctivo</button>
+                <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">En Progreso</button>
+                <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Completado</button>
+            </div>
+            
+            <!-- Maintenance Records Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Record 1 -->
+                <div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">build</span>
+                                </div>
+                                <div>
+                                    <p class="text-outline text-[10px] font-bold uppercase tracking-widest">MIC-042-ALPHA</p>
+                                    <h3 class="text-on-surface font-headline font-bold text-sm leading-tight">Microscopio de Fluorescencia</h3>
+                                </div>
+                            </div>
+                            <span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">En Progreso</span>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">person</span>
+                                <span>Técnico: Roberto Silva</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                <span>Fecha: 10/04/2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">category</span>
+                                <span>Tipo: Mantenimiento Preventivo</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-4 line-clamp-2">Limpieza de lentes y calibración del sistema de enfoque automático.</p>
+                        <div class="mt-auto">
+                            <button class="w-full bg-surface-container-highest hover:bg-surface-container text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg text-xs font-bold transition-all">
+                                Ver Detalles
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Record 2 -->
+                <div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-secondary">build</span>
+                                </div>
+                                <div>
+                                    <p class="text-outline text-[10px] font-bold uppercase tracking-widest">CEN-088-BETA</p>
+                                    <h3 class="text-on-surface font-headline font-bold text-sm leading-tight">Ultracentrífuga de Vacío</h3>
+                                </div>
+                            </div>
+                            <span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Completado</span>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">person</span>
+                                <span>Técnico: Roberto Silva</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                <span>Fecha: 08/04/2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">category</span>
+                                <span>Tipo: Mantenimiento Correctivo</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-4 line-clamp-2">Reemplazo de rodamientos del rotor principal y lubricación de cojinetes.</p>
+                        <div class="mt-auto">
+                            <button class="w-full bg-surface-container-highest hover:bg-surface-container text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg text-xs font-bold transition-all">
+                                Ver Detalles
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Record 3 -->
+                <div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-tertiary">build</span>
+                                </div>
+                                <div>
+                                    <p class="text-outline text-[10px] font-bold uppercase tracking-widest">SPE-112-GAMMA</p>
+                                    <h3 class="text-on-surface font-headline font-bold text-sm leading-tight">Espectrómetro de Masas</h3>
+                                </div>
+                            </div>
+                            <span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Programado</span>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">person</span>
+                                <span>Técnico: Roberto Silva</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                <span>Fecha: 15/04/2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm">category</span>
+                                <span>Tipo: Mantenimiento Preventivo</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-4 line-clamp-2">Calibración de detector de masas y limpieza de cámara de ionización.</p>
+                        <div class="mt-auto">
+                            <button class="w-full bg-surface-container-highest hover:bg-surface-container text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-lg text-xs font-bold transition-all">
+                                Ver Detalles
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+    
+    <script src="../js/globalMenu.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/roleNavigation.js"></script>
+</body>
+</html>

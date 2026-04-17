@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Laboratories | The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+        }
+        .ghost-border {
+            outline: 1px solid rgba(72, 72, 71, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8viby5C1EQdV0dLw4SfaeWuC43olQchW5ZYXsl-tp4Cn5koPkzw2mO9Zz1QJpB7WdS_mmWDyCTCUyCwtVEe10SHUaFiJ4w3-GEZkv9oeUAWyYGNTW4QULdsicZPWFgdiBJJh8WqkwZ2_nZAzBbBhUJdThPGEkPlduVq2dcUOafbsPn0iP0sv4wT42S4IKxPZPoVo9AI3BVLlEPfKmA3gG5RgxYFn4-DcLZaCsdFh9aqOPs9LTJCxjd2OI6IRWnBADYT5oTEoBTK5x"/>
+</div>
+<button onclick="localStorage.clear(); window.location.href='../index.html';" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+<!-- Main Content -->
+<main class="flex-1 bg-surface-container-low p-6 md:p-10 overflow-x-hidden">
+            <!-- Header Section -->
+            <div class="max-w-7xl mx-auto mb-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tighter mb-2">Instalaciones de Investigación</h1>
+                        <p class="text-on-surface-variant max-w-xl">Gestión centralizada de zonas de exploración cinética y química. Monitorea ocupación en tiempo real y programa sesiones de alta precisión.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-surface-container-low px-6 py-4 rounded-xl border border-outline-variant/10">
+                            <span class="block text-xs text-on-surface-variant uppercase tracking-widest mb-1">Disponibles</span>
+                            <span class="text-3xl font-bold text-primary font-headline">14</span>
+                        </div>
+                        <div class="bg-surface-container-low px-6 py-4 rounded-xl border border-outline-variant/10">
+                            <span class="block text-xs text-on-surface-variant uppercase tracking-widest mb-1">Ocupados</span>
+                            <span class="text-3xl font-bold text-tertiary font-headline">06</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search and Filter Bar -->
+            <div class="max-w-7xl mx-auto mb-8 bg-surface-container-low p-2 rounded-xl flex flex-wrap items-center gap-3">
+                <div class="flex-1 min-w-[300px] relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-sm focus:ring-1 focus:ring-primary" placeholder="Buscar por nombre, facultad o equipo..." type="text"/>
+                </div>
+                <div class="flex gap-2">
+                    <select class="bg-surface-container-high border-none rounded-lg px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary min-w-[140px]">
+                        <option>Todos los tipos</option>
+                        <option>Química</option>
+                        <option>Física</option>
+                        <option>Biología</option>
+                        <option>Robótica</option>
+                    </select>
+                    <select class="bg-surface-container-high border-none rounded-lg px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary min-w-[140px]">
+                        <option>Cualquier estado</option>
+                        <option>Disponible</option>
+                        <option>Ocupado</option>
+                        <option>Mantenimiento</option>
+                    </select>
+                    <button class="bg-surface-container-highest p-3 rounded-lg text-on-surface hover:bg-outline-variant transition-colors">
+                        <span class="material-symbols-outlined">filter_list</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Labs Grid -->
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Lab Card 1: Available -->
+                <div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-primary/30 transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img alt="Organic Chemistry Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj_5jNS568XAbzZw8Wcy7krl40AdL2mrOzc1wW-_GpdXfwqt3caY6WM2YMd6tqNuded8sG8lxEhxu9L5Oy-TZBT1sjis1ISXWaxFONVx3zZcRv60ErIqBKVq4uib0aCug8pylOOaNlz0TuxZ3dJRtWl4JSnaOLIuAUQ5SiuUzl8t4jx4hN-VIedv96p8M9RdtFTBdLE8VALd3zyIipy4WHw3CvGwcm-dil3yfum0qa0dD8u7Y6BZFUkhrEOBGITxwk2YF-29-pItfr"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Disponible</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-headline mb-1">Organic Chemistry</h3>
+                                <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block C · Wing 4
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+                                <p class="font-bold text-on-surface">24 Researchers</p>
+                            </div>
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Security Level</p>
+                                <p class="font-bold text-on-surface">Level 3 (Bio)</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex -space-x-2">
+                                <img alt="Active Researcher" class="w-6 h-6 rounded-full border border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaLxhgRlXhMm-s5mofaP-Vra0i6aiAYcq-c1q5Fz0q872OPqle5hZMej6QMkpwwmuULXEHBJF_kd1-MveDa7G9IhFXvpW3fuASyh4otMGlTHnTfYgdC5wqDCFW0wZ_MRO-XrL8qkZoW1J17kombUUktjuIBt7RN7HVxj98Rt4X262HXm26w-_SNjaID3wpK_-xTV4SOIcFiBEheyl2CVAsnEW-8dB0YqfPCA_B-OAhh6bBw7_YbDTGOLC1tWoUMhGgMGaQkbcK1q_z"/>
+                                <img alt="Active Researcher" class="w-6 h-6 rounded-full border border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeJO_LLV2PQm0uWZGSjftIkOxWBYNCEUbmV1bqsBYIaW4E51IMSa5jvOMMmUof7XK4h7MG1TkSI8eHwG5fO79tNsF9CX9h5780by0ADvMC42FFfXbl36KIf6g-iVu07ixrh2eS5CzQnuk9ZnNsTXnGxppRwxSdVGmcatcY2qaYem-VsE1NUeFiDOyB_fsuEf_2NKq81BbuBFvPyNe4F1CJSVzRO7p06_OnAc1Mf6p39qr57jRgrkDqvd7QAsE1GfJGzsiWU1iUqHak"/>
+                                <div class="w-6 h-6 rounded-full bg-surface-container-highest border border-surface-container flex items-center justify-center text-[10px] text-on-surface-variant">+8</div>
+                            </div>
+                            <button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm hover:scale-95 transition-transform" onclick="window.location.href='lab-details.html'">Ver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lab Card 2: Occupied -->
+                <div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-tertiary/30 transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img alt="Experimental Physics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALP6IAEOpPpDwHT94o4TMH2LsTxw8nJAie-RX-E1RgUJ5Xm3m-lbb0s7xeZZG1NsWF_adVimfLjp4A621W879HvxIcNUpotyl1xW6kHGg3RCfzim2S1s6XyZ3Pc_zLa99tcIKY6BAS5mOWpQuhXqAk1H--KWrphCKt8HdIjchKMKkMAp7VoO5YAoakOjMLTZZgEUN8tQL-c79Tlug1Cg9DW_Bf6SXudXje6EFKu6oiVAq7jRWi710dPVqFHyZNmFo_DB0aiiYCaxXg"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Ocupado</div>
+                        <div class="absolute inset-0 ring-4 ring-tertiary/10 ring-inset"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-headline mb-1">Experimental Physics</h3>
+                                <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    Basement B · Vault 2
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+                                <p class="font-bold text-on-surface">12 Researchers</p>
+                            </div>
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Current Session</p>
+                                <p class="font-bold text-secondary">Ends 14:30</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+                                <span class="text-xs text-tertiary font-medium">Session in progress</span>
+                            </div>
+                            <button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-lg font-bold text-sm hover:bg-outline-variant transition-colors">Ver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lab Card 3: Maintenance -->
+                <div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-on-surface-variant/30 transition-all duration-300 flex flex-col relative opacity-90">
+                    <div class="h-48 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <img alt="Molecular Biology" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3KI8QDyzKQ97jtIQ05r4Z2ws5KrsZzK-85CO3wlMAfia1H2fpEXmH0Hhf0c1rUk9HHfDMuHYZ4IFDyIczXnhEquoywo3tAx27NrxXv_qFyD61TB5NbWHKhF9luZpITUTvYU0RoAwlIVqPj--MA-sPTry2cWdy_6cmhi4NrCp1cXwqEVqqV-VtfLPEDpa2PGZbXHySSgHWsXtP7SZid73U7TER2LdTT6T8Q34RAVqq14HVbTNp1mpBFXx7saSJgXeyCeVUT9r_w_t"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-80"></div>
+                        <div class="absolute top-4 right-4 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-outline-variant/30">Mantenimiento</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-headline mb-1">Molecular Biology</h3>
+                                <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    Main Hall · Room 12A
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-low p-4 rounded-lg mb-6 border-l-2 border-outline-variant">
+                            <p class="text-xs text-on-surface-variant italic font-inter">Facility undergoing periodic calibration of mass spectrometers. Expected return to service: Oct 24th.</p>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <span class="text-xs text-on-surface-variant">Next opening: 48h</span>
+                            <button class="bg-surface-container-highest text-on-surface/40 px-6 py-2 rounded-lg font-bold text-sm cursor-not-allowed">Ver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lab Card 4: Available -->
+                <div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-primary/30 transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img alt="Applied Robotics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUgS4HnU-me0CmWWTL5g_aBYqwm7YYiBdaulZ7LLzKYnGaFq7q4iDtcHB6dUWA-WF1RuwLgdckLebnEfXjl4ElDeRBmYWxgaIrfOMyMBiL5JQNNCMfkcmIjEhjyIewJ6j7ZUHL8Q1O51NZYEG8j052MdLmArCKZq6wtBLoxnCI1lq1PDRhh3ixyL1cQ1b0Ge7lPBTDi5vnN3cA_mk-UMdeYfVIkOX3wDWWFyzu23ppKwFIX3GNN2UC3NRyMc4zjYuXIDxzYbDtfw"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Disponible</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-headline mb-1">Applied Robotics</h3>
+                                <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block F · Hangar 1
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+                                <p class="font-bold text-on-surface">8 Teams</p>
+                            </div>
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Equipment</p>
+                                <p class="font-bold text-on-surface">6-Axis Arms</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-lg">bolt</span>
+                                <span class="text-xs text-on-surface-variant">High Power Available</span>
+                            </div>
+                            <button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm hover:scale-95 transition-transform" onclick="window.location.href='lab-details.html'">Ver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lab Card 5: Available -->
+                <div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-primary/30 transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img alt="Fluid Dynamics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH3uOjDZkm9U3OkvNQWnTC5GJI_GRGIag7qlSwMoYr0Ba0AmuZR8ust3qRi4-LZho6sN7RTxF0NuybHgZkKnbp8umn_vP1vGHwfDAyRLKTMeRUzyq8bJuL6olvowAvZCN5BD2TV5M06aFFA5HNRW8BfSL1M8_K44p4759-lC8JVx4VQonQZiK1if6dEF6EK3uXdsOeFlIk-BQBIipUQ1bnWo7oBcy7wk3jXuAplM1uFOzAh3VkWmECrFCDUJHTIpxsNQPonlKZgb0O"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Disponible</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-headline mb-1">Fluid Dynamics</h3>
+                                <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block D · Ground Floor
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+                                <p class="font-bold text-on-surface">15 Researchers</p>
+                            </div>
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Floor Area</p>
+                                <p class="font-bold text-on-surface">450 m²</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-secondary text-lg">waves</span>
+                                <span class="text-xs text-on-surface-variant">Wind Tunnel OK</span>
+                            </div>
+                            <button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm hover:scale-95 transition-transform" onclick="window.location.href='lab-details.html'">Ver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lab Card 6: Occupied -->
+                <div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-tertiary/30 transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img alt="Microelectronics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIRRUH3WUhvRwMr9wlRc5Zg9LRicsaAWsWD13p54006p_jqmYqfLNobaCI9AWWNMVcgxCRSXKTYlzrqoM3DGd6dEjSdDDD9Tg9aXnRwfqwPHQNXt2dKn4UEIcLW___zTqijHfU8I9by-IlZmGyTpqEnFbvp7HlJqa2-d33spax1xfJeC9k43WZvpK4RRV4yKPH1LMoQU7NVWorrCTmJZOy0xJgE1xtMahsdeH58QdSU5PHXcIWoukTktT_VulI1bddLzzqdjA6A5X3"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Ocupado</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold font-headline mb-1">Microelectronics</h3>
+                                <p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block G · Cleanroom 4
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+                                <p class="font-bold text-on-surface">6 Researchers</p>
+                            </div>
+                            <div class="bg-surface-container-low p-3 rounded-lg">
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">ISO Class</p>
+                                <p class="font-bold text-on-surface">Class 5</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                                <span class="text-xs text-on-surface-variant">Classified Research</span>
+                            </div>
+                            <button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-lg font-bold text-sm hover:bg-outline-variant transition-colors">Ver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Responsive Bottom Nav (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-neutral-900 border-t border-neutral-800 px-6 py-3 flex justify-between items-center z-50">
+        <button class="flex flex-col items-center gap-1 text-neutral-400">
+            <span class="material-symbols-outlined text-xl">dashboard</span>
+            <span class="text-[10px]">Dashboard</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-emerald-400">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">biotech</span>
+            <span class="text-[10px]">Labs</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-neutral-400">
+            <span class="material-symbols-outlined text-xl">event_available</span>
+            <span class="text-[10px]">Bookings</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-neutral-400">
+            <span class="material-symbols-outlined text-xl">person</span>
+            <span class="text-[10px]">Profile</span>
+        </button>
+    </nav>
+    
+    <!-- FAB -->
+    <a class="fixed bottom-24 right-6 md:bottom-10 md:right-10 w-14 h-14 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 hover:scale-110 transition-transform z-40" href="booking-form.html">
+        <span class="material-symbols-outlined text-2xl">add</span>
+    </a>
+    
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/roleNavigation.js"></script>
+</body>
+</html>

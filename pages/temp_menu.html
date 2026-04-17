@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Kinetic Laboratory - Carlos López</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+    
+    <!-- Header con Toggle de Menú -->
+    <header class="bg-neutral-950/90 backdrop-blur-xl border-b border-outline-variant/20 sticky top-0 z-40">
+        <div class="flex items-center justify-between px-6 h-16">
+            <div class="flex items-center gap-4">
+                <button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+                    <span class="material-symbols-outlined text-xl">menu</span>
+                </button>
+                <span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="text-emerald-400 hover:text-emerald-300 transition-colors">
+                    <span class="material-symbols-outlined">science</span>
+                </button>
+                <button class="text-emerald-400 hover:text-emerald-300 transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-bold leading-none" id="userName">Usuario</p>
+                        <p class="text-xs text-on-surface-variant leading-none mt-1" id="userRole">Rol</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center border border-primary/20">
+                        <span class="text-on-primary font-bold text-sm" id="userAvatar">U</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú Desplegable -->
+    <aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+        <div class="flex flex-col h-full">
+            <div class="p-6 border-b border-neutral-800/50">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+                        <p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+                    </div>
+                    <button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            </div>
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+                <!-- Las opciones se cargarán dinámicamente según el rol -->
+            </nav>
+            <div class="p-4 border-t border-neutral-800/50 space-y-2">
+                <button class="w-full py-2 px-4 bg-primary text-on-primary font-bold rounded-lg shadow-lg shadow-primary/10 flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+                    <span class="material-symbols-outlined text-sm">add_circle</span>
+                    Nueva Acción
+                </button>
+                <div class="space-y-1">
+                    <a class="flex items-center gap-3 px-3 py-2 text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200 transition-all duration-200 text-sm" href="#">
+                        <span class="material-symbols-outlined text-[20px]">settings</span>
+                        <span>Configuración</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200 transition-all duration-200 text-sm" href="#">
+                        <span class="material-symbols-outlined text-[20px]">help_outline</span>
+                        <span>Ayuda</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay para cerrar menú -->
+    <div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+    
+    <!-- Main Content -->
+    <main class="p-6 md:p-10 max-w-7xl mx-auto w-full">
+            <!-- Header Section -->
+            <header class="mb-10">
+                <h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tighter mb-2">Bienvenido, Carlos</h1>
+                <p class="text-on-surface-variant max-w-2xl font-body">Tu sesión de investigación en el Laboratorio de Dinámica de Fluidos comienza en 45 minutos. Asegúrate de revisar los protocolos de seguridad.</p>
+            </header>
+            
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Resumen del día (Stats Section) -->
+                <section class="md:col-span-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+                        <span class="material-symbols-outlined text-primary mb-4">science</span>
+                        <h3 class="text-3xl font-bold font-headline">12</h3>
+                        <p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Laboratorios disponibles</p>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+                        <span class="material-symbols-outlined text-secondary mb-4">calendar_today</span>
+                        <h3 class="text-3xl font-bold font-headline">03</h3>
+                        <p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Reservas activas</p>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+                        <span class="material-symbols-outlined text-tertiary mb-4">precision_manufacturing</span>
+                        <h3 class="text-3xl font-bold font-headline">08</h3>
+                        <p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Equipos disponibles</p>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+                        <span class="material-symbols-outlined text-primary-dim mb-4">pending_actions</span>
+                        <h3 class="text-3xl font-bold font-headline">01</h3>
+                        <p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Solicitudes pendientes</p>
+                    </div>
+                </section>
+                
+                <!-- Acciones rápidas -->
+                <section class="md:col-span-4 bg-surface-container-high rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10">
+                    <h2 class="text-lg font-bold font-headline mb-4">Acciones rápidas</h2>
+                    <div class="grid grid-cols-3 gap-3">
+                        <a class="flex flex-col items-center justify-center p-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors group" href="laboratories.html">
+                            <span class="material-symbols-outlined text-primary mb-2 group-hover:scale-110 duration-200">add_task</span>
+                            <span class="text-[10px] font-bold text-center leading-tight">Reservar Lab</span>
+                        </a>
+                        <a class="flex flex-col items-center justify-center p-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors group" href="equipment.html">
+                            <span class="material-symbols-outlined text-secondary mb-2 group-hover:scale-110 duration-200">inventory_2</span>
+                            <span class="text-[10px] font-bold text-center leading-tight">Solicitar Equipo</span>
+                        </a>
+                        <button class="flex flex-col items-center justify-center p-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors group">
+                            <span class="material-symbols-outlined text-tertiary mb-2 group-hover:scale-110 duration-200">history_edu</span>
+                            <span class="text-[10px] font-bold text-center leading-tight">Historial</span>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Próximas reservas (Main Activity) -->
+                <section class="md:col-span-12 lg:col-span-9 bg-surface-container p-1 rounded-xl overflow-hidden">
+                    <div class="p-6 pb-2 flex justify-between items-end">
+                        <h2 class="text-xl font-bold font-headline">Próximas reservas</h2>
+                        <button class="text-xs text-primary font-bold hover:underline">Ver calendario completo</button>
+                    </div>
+                    <div class="mt-4">
+                        <table class="w-full text-left border-separate border-spacing-y-2 px-4">
+                            <thead>
+                                <tr class="text-on-surface-variant text-[10px] font-label uppercase tracking-widest">
+                                    <th class="pb-2 px-4 font-normal">Laboratorio</th>
+                                    <th class="pb-2 px-4 font-normal">Horario</th>
+                                    <th class="pb-2 px-4 font-normal">Estado</th>
+                                    <th class="pb-2 px-4 font-normal text-right">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-neutral-900/50 hover:bg-neutral-800/50 transition-colors">
+                                    <td class="py-4 px-4 rounded-l-lg border-y border-l border-outline-variant/10">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-2 h-2 rounded-full bg-secondary shadow-lg shadow-secondary/20"></div>
+                                            <div>
+                                                <p class="font-bold text-sm">Dinámica de Fluidos B</p>
+                                                <p class="text-xs text-on-surface-variant">Estación 4 - Sensor Pitot</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 border-y border-outline-variant/10">
+                                        <div class="flex items-center gap-2 text-sm">
+                                            <span class="material-symbols-outlined text-sm text-on-surface-variant">schedule</span>
+                                            Today, 14:30 - 17:00
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 border-y border-outline-variant/10">
+                                        <span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] font-extrabold uppercase rounded tracking-wider">Confirmada</span>
+                                    </td>
+                                    <td class="py-4 px-4 border-y border-r border-outline-variant/10 rounded-r-lg text-right">
+                                        <button class="text-on-surface-variant hover:text-white">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-neutral-900/50 hover:bg-neutral-800/50 transition-colors">
+                                    <td class="py-4 px-4 rounded-l-lg border-y border-l border-outline-variant/10">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                                            <div>
+                                                <p class="font-bold text-sm">Microscopía Electrónica</p>
+                                                <p class="text-xs text-on-surface-variant">Sala 102 - SEM Unit</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 border-y border-outline-variant/10">
+                                        <div class="flex items-center gap-2 text-sm">
+                                            <span class="material-symbols-outlined text-sm text-on-surface-variant">schedule</span>
+                                            Tomorrow, 09:00 - 11:00
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4 border-y border-outline-variant/10">
+                                        <span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-extrabold uppercase rounded tracking-wider">Pendiente</span>
+                                    </td>
+                                    <td class="py-4 px-4 border-y border-r border-outline-variant/10 rounded-r-lg text-right">
+                                        <button class="text-on-surface-variant hover:text-white">
+                                            <span class="material-symbols-outlined">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Sidebar Metric / Info Card -->
+                <section class="hidden lg:block lg:col-span-3 bg-secondary-container text-on-secondary-container rounded-xl p-6 relative overflow-hidden">
+                    <div class="relative z-10 h-full flex flex-col">
+                        <h3 class="font-headline font-extrabold text-2xl leading-tight mb-4">Nivel de Precisión</h3>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-5xl font-black">98</span>
+                            <span class="text-xl font-bold">%</span>
+                        </div>
+                        <p class="text-xs opacity-80 mb-6">Tus protocolos de limpieza y calibración están un 15% por encima de la media semanal.</p>
+                        <div class="mt-auto">
+                            <div class="w-full bg-black/20 h-1.5 rounded-full mb-4">
+                                <div class="bg-white h-full rounded-full w-[98%]"></div>
+                            </div>
+                            <button class="w-full py-2 bg-on-secondary-container text-secondary-container font-bold rounded-lg text-sm hover:bg-white transition-colors">
+                                Ver analíticas
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -right-4 -bottom-4 opacity-10">
+                        <span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">biotech</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Mobile Bottom Navigation -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-neutral-950/90 backdrop-blur-lg flex justify-around items-center border-t border-neutral-800/50 z-50">
+        <button class="flex flex-col items-center gap-1 text-emerald-400">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Panel</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-neutral-500">
+            <span class="material-symbols-outlined">biotech</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Labs</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-neutral-500">
+            <span class="material-symbols-outlined">event_available</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Reservas</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-neutral-500">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Perfil</span>
+        </button>
+    </div>
+    
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/permissions.js"></script>
+</body>
+</html>

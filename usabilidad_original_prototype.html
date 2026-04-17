@@ -1,0 +1,3018 @@
+<!-- Mis Reservas -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mis Reservas - The Kinetic Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#ffffff",
+                      "primary-fixed-dim": "#58e7ab",
+                      "on-tertiary-fixed-variant": "#760726",
+                      "primary-dim": "#58e7ab",
+                      "on-surface-variant": "#adaaaa",
+                      "on-tertiary-container": "#490013",
+                      "surface-variant": "#262626",
+                      "error-container": "#9f0519",
+                      "surface-container-highest": "#262626",
+                      "on-secondary-container": "#f3f8ff",
+                      "error-dim": "#d7383b",
+                      "on-primary-fixed": "#00452d",
+                      "primary": "#69f6b8",
+                      "on-primary": "#005a3c",
+                      "outline-variant": "#484847",
+                      "on-error": "#490006",
+                      "on-primary-container": "#002919",
+                      "tertiary-dim": "#fb7185",
+                      "on-secondary-fixed-variant": "#00567c",
+                      "on-secondary": "#003047",
+                      "inverse-on-surface": "#565555",
+                      "secondary-fixed": "#a4d8ff",
+                      "surface-tint": "#69f6b8",
+                      "primary-container": "#06b77f",
+                      "secondary-container": "#006591",
+                      "outline": "#767575",
+                      "surface-dim": "#0e0e0e",
+                      "secondary": "#34b5fa",
+                      "surface-container-lowest": "#000000",
+                      "on-background": "#ffffff",
+                      "background": "#0e0e0e",
+                      "on-secondary-fixed": "#003853",
+                      "on-primary-fixed-variant": "#006544",
+                      "primary-fixed": "#69f6b8",
+                      "surface-container-high": "#20201f",
+                      "tertiary-fixed": "#ff909d",
+                      "surface": "#0e0e0e",
+                      "secondary-dim": "#17a8ec",
+                      "tertiary-fixed-dim": "#ff788b",
+                      "on-tertiary": "#5f001c",
+                      "tertiary-container": "#fb7185",
+                      "on-error-container": "#ffa8a3",
+                      "secondary-fixed-dim": "#81ccff",
+                      "surface-container": "#1a1a1a",
+                      "surface-container-low": "#131313",
+                      "surface-bright": "#2c2c2c",
+                      "inverse-surface": "#fcf9f8",
+                      "error": "#ff716c",
+                      "tertiary": "#ff8796",
+                      "inverse-primary": "#006d4a",
+                      "on-tertiary-fixed": "#39000d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-emerald-400 font-manrope tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional scientist wearing glasses and a lab coat in a modern research facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8viby5C1EQdV0dLw4SfaeWuC43olQchW5ZYXsl-tp4Cn5koPkzw2mO9Zz1QJpB7WdS_mmWDyCTCUyCwtVEe10SHUaFiJ4w3-GEZkv9oeUAWyYGNTW4QULdsicZPWFgdiBJJh8WqkwZ2_nZAzBbBhUJdThPGEkPlduVq2dcUOafbsPn0iP0sv4wT42S4IKxPZPoVo9AI3BVLlEPfKmA3gG5RgxYFn4-DcLZaCsdFh9aqOPs9LTJCxjd2OI6IRWnBADYT5oTEoBTK5x"/>
+</div>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Main Content -->
+<main class="flex-1 w-full bg-surface-container-low p-6 md:p-10 overflow-x-hidden">
+<header class="mb-10 max-w-6xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl font-extrabold font-headline tracking-tighter text-on-surface mb-2">Mis Reservas</h1>
+<p class="text-on-surface-variant max-w-xl">Gestiona tus sesiones programadas en los laboratorios de cinética y centros de experimentación avanzada.</p>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container-high rounded-xl">
+<button class="px-4 py-1.5 bg-surface-variant text-primary font-medium rounded-lg text-sm transition-colors">Todas</button>
+<button class="px-4 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors rounded-lg text-sm">Próximas</button>
+<button class="px-4 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors rounded-lg text-sm">Pasadas</button>
+</div>
+</div>
+</header>
+<!-- Bookings Asymmetric Grid -->
+<section class="max-w-6xl mx-auto space-y-6">
+<!-- Booking Card 1: Confirmada -->
+<div class="group flex flex-col md:flex-row bg-surface-container rounded-xl overflow-hidden shadow-sm hover:shadow-black/60 transition-shadow">
+<div class="w-full md:w-64 h-48 md:h-auto relative overflow-hidden">
+<img alt="Lab Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="high-tech molecular biology laboratory with blue glowing equipment and scientific monitors in a dark moody atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg1mtOwHHb3lID-6AtfRo5WyfDS940sAAHagvasKtw80eu0Mw-zs8sjjGlLjpPGpX-mJ-jJX4_bW422Gn0KZ3DM6oEHcSkABc5d5y_FhzogQEnb4jp__ufM3RjyeEM9nXrcKu9QK218KkGtz5JiFrRlUl7HTz7JwBYkwZHyzUS6rUW1rVktbUed_NZ4VxZmyG9Zsrb6ZcUgthyFL0O8GS9sjZemXJueK-aPLgZ8pDfHGCTSQ82ZiwTU1CeHqCIVrclMKUIFz9M0jV3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent md:hidden"></div>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-bold rounded-full uppercase tracking-wider">Confirmada</span>
+</div>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold font-headline">Laboratorio de Bio-Cinética A</h3>
+<span class="hidden md:inline-block px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-extrabold rounded-full uppercase tracking-widest">Confirmada</span>
+</div>
+<div class="flex flex-wrap gap-4 text-sm text-on-surface-variant mb-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span>24 de Octubre, 2024</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+<span>09:00 - 13:00 (4h)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span>Pabellón Tecnológico, Nivel 3</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 italic mb-4 border-l-2 border-primary/30 pl-4">
+                                Proyecto: Análisis de respuesta muscular en microgravedad. Sensor EMG-400 requerido.
+                            </p>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant/30">
+<button class="px-4 py-2 bg-primary-fixed text-on-primary-fixed font-bold text-xs rounded-lg transition-all hover:brightness-110 active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span> Ver Acceso
+                            </button>
+<button class="px-4 py-2 border border-outline-variant text-on-surface font-medium text-xs rounded-lg transition-all hover:bg-surface-variant active:scale-95">
+                                Reagendar
+                            </button>
+<button class="px-4 py-2 text-tertiary font-medium text-xs rounded-lg transition-all hover:bg-tertiary/10 active:scale-95 ml-auto">
+                                Cancelar
+                            </button>
+</div>
+</div>
+</div>
+<!-- Booking Card 2: Pendiente -->
+<div class="group flex flex-col md:flex-row bg-surface-container rounded-xl overflow-hidden shadow-sm hover:shadow-black/60 transition-shadow">
+<div class="w-full md:w-64 h-48 md:h-auto relative overflow-hidden">
+<img alt="Chemistry Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="cinematic close-up of chemical glass flasks with bubbling green liquids on a stainless steel research table with dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdXJ0sX4KbMHJwblfqWJfwnVa-iqe-qiqX16xJwRc86WGHyLCAnUkTIKZM6lfh2OufiutZOd3u1I1f-hcy-przJysIS0c--9asKg5ffNFtbSx36Tg0OILUruVjgQy9lje8lVbbKf3e4KfP8nplVNI0ye58wPMpYa8ZYso0lcmQIyDtRU15T4M_1lRlxnKlhGg2wHQRA0Y6Vxd6Gw_0zaSlYz61MohJm-DgypE-lKkkrAJljlucyp7CM3Tkd3t_ZeSSyBpHCHVsEwkQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent md:hidden"></div>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold rounded-full uppercase tracking-wider">Pendiente</span>
+</div>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold font-headline">Cámara de Pruebas Químicas 04</h3>
+<span class="hidden md:inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-extrabold rounded-full uppercase tracking-widest">Pendiente</span>
+</div>
+<div class="flex flex-wrap gap-4 text-sm text-on-surface-variant mb-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">calendar_today</span>
+<span>28 de Octubre, 2024</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+<span>14:00 - 18:00 (4h)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span>Esperando aprobación del supervisor</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant/30">
+<button class="px-4 py-2 border border-outline-variant text-on-surface font-medium text-xs rounded-lg transition-all hover:bg-surface-variant active:scale-95">
+                                Editar Detalles
+                            </button>
+<button class="px-4 py-2 text-tertiary font-medium text-xs rounded-lg transition-all hover:bg-tertiary/10 active:scale-95">
+                                Cancelar Solicitud
+                            </button>
+</div>
+</div>
+</div>
+<!-- Booking Card 3: Completada -->
+<div class="group flex flex-col md:flex-row bg-surface-container-low opacity-80 grayscale-[0.3] rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="w-full md:w-64 h-48 md:h-auto relative overflow-hidden">
+<img alt="Finished Lab Work" class="w-full h-full object-cover" data-alt="macro photograph of digital electronic components on a circuit board with focus on central processor under soft clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcORxljKO7p73kp64ly7G2ri1JCBeTLDzj41VPV5rbYKsjyfudmLrnuQmjFYSbX2GuoHuktX64p6ucg9cQPQ45UBpzbtGXBJO-DJ4Irs3HSigIgqyW_UVy9JayLyWGOWcFi65Qc4-sVdw1HwTvrTuUrKP69X_APuZXOwv_nzcaP1MkyNwbhgueki0FAUpO_T5UDKRvuT5loJmmguZbYLYXu_CuuShaXmlnv0F8qh_2PAPEYqdltMz3XenifaNS4fiYm5z7OaplbL-N"/>
+<div class="absolute inset-0 bg-black/40"></div>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-xs font-bold rounded-full uppercase tracking-wider">Completada</span>
+</div>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold font-headline text-on-surface-variant">Centro de Robótica &amp; IA</h3>
+<span class="hidden md:inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-extrabold rounded-full uppercase tracking-widest">Completada</span>
+</div>
+<div class="flex flex-wrap gap-4 text-sm text-neutral-500 mb-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>15 de Octubre, 2024</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Sesión de 6 horas finalizada</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 pt-4 border-t border-outline-variant/10">
+<button class="px-4 py-2 bg-surface-variant text-on-surface font-medium text-xs rounded-lg transition-all hover:bg-surface-bright active:scale-95">
+                                Descargar Reporte
+                            </button>
+<button class="px-4 py-2 border border-outline-variant/30 text-on-surface-variant font-medium text-xs rounded-lg transition-all hover:bg-surface-variant active:scale-95">
+                                Volver a Reservar
+                            </button>
+</div>
+</div>
+</div>
+<!-- Booking Card 4: Cancelada -->
+<div class="group flex flex-col md:flex-row bg-surface-container-low opacity-60 rounded-xl overflow-hidden border border-error/20">
+<div class="w-full md:w-64 h-32 md:h-auto relative overflow-hidden">
+<img alt="Cancelled Lab" class="w-full h-full object-cover" data-alt="aesthetic overhead shot of an empty laboratory workstation with a single red warning light reflecting on the polished dark surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCquLpZniac9djUsjI9vm85htI1Ube9XllUlqQqt-8WDPC-XZnql7PjNJGAhp_tBTdjJNv_1MVF0peF_bftqA_bEC8FUpLVuwEjRtIPZlAz9ymgo41P13wr4WG6dYKbmf5DyLBm0521HrV4EyAUw3m-GEWTVnwWupLetRcn1mva4bRPJ_R-k-ZvJIdAiFR8rgMLtYTyngA9FKc-bdc3_0MkYw1mTUQbwaZlGRhgzrPe7h-H0m0GO6J7vD9DDi1M2bWEIaKFZaXFARTw"/>
+<div class="absolute inset-0 bg-black/60"></div>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-xs font-bold rounded-full uppercase tracking-wider">Cancelada</span>
+</div>
+</div>
+<div class="flex-1 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-lg font-bold font-headline text-neutral-500 line-through decoration-tertiary/50">Sala de Simulación Térmica</h3>
+<span class="hidden md:inline-block px-3 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-extrabold rounded-full uppercase tracking-widest">Cancelada</span>
+</div>
+<p class="text-xs text-tertiary italic mb-0">Motivo: Fallo en el sistema de climatización del pabellón.</p>
+</div>
+</div>
+</section>
+<!-- Bottom Action Banner -->
+<aside class="max-w-6xl mx-auto mt-12 mb-8">
+<div class="bg-gradient-to-r from-emerald-900/40 to-surface-container border border-emerald-500/20 p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">info</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline text-on-surface">¿Necesitas ayuda con tus sesiones?</h4>
+<p class="text-on-surface-variant text-sm">Nuestro equipo técnico está disponible 24/7 para asistir con el equipamiento.</p>
+</div>
+</div>
+<button class="whitespace-nowrap px-6 py-3 bg-primary text-on-primary font-bold rounded-lg transition-transform hover:scale-105 active:scale-95">
+                        Contactar Soporte
+                    </button>
+</div>
+</aside>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full glass-panel h-16 flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center text-neutral-500">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-[10px] font-label">Inicio</span>
+</button>
+<button class="flex flex-col items-center text-neutral-500">
+<span class="material-symbols-outlined text-[24px]">biotech</span>
+<span class="text-[10px] font-label">Labs</span>
+</button>
+<button class="flex flex-col items-center text-emerald-400">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="text-[10px] font-label font-bold">Reservas</span>
+</button>
+<button class="flex flex-col items-center text-neutral-500">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-label">Perfil</span>
+</button>
+</nav>
+</body></html>
+
+<!-- Laboratories List -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laboratories | The Kinetic Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+        }
+        .ghost-border {
+            outline: 1px solid rgba(72, 72, 71, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#adaaaa",
+                        "surface-container": "#1a1a1a",
+                        "tertiary": "#ff8796",
+                        "surface-bright": "#2c2c2c",
+                        "surface-container-high": "#20201f",
+                        "secondary-fixed-dim": "#81ccff",
+                        "outline-variant": "#484847",
+                        "on-secondary-container": "#f3f8ff",
+                        "primary-dim": "#58e7ab",
+                        "error-dim": "#d7383b",
+                        "secondary-dim": "#17a8ec",
+                        "surface": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#00567c",
+                        "on-tertiary": "#5f001c",
+                        "on-primary-container": "#002919",
+                        "on-primary-fixed-variant": "#006544",
+                        "error-container": "#9f0519",
+                        "inverse-primary": "#006d4a",
+                        "on-error": "#490006",
+                        "on-surface": "#ffffff",
+                        "primary": "#69f6b8",
+                        "tertiary-fixed-dim": "#ff788b",
+                        "tertiary-container": "#fb7185",
+                        "secondary-container": "#006591",
+                        "surface-variant": "#262626",
+                        "surface-tint": "#69f6b8",
+                        "surface-container-lowest": "#000000",
+                        "outline": "#767575",
+                        "on-secondary": "#003047",
+                        "on-tertiary-fixed": "#39000d",
+                        "background": "#0e0e0e",
+                        "secondary": "#34b5fa",
+                        "error": "#ff716c",
+                        "on-background": "#ffffff",
+                        "tertiary-dim": "#fb7185",
+                        "primary-fixed": "#69f6b8",
+                        "primary-fixed-dim": "#58e7ab",
+                        "on-primary-fixed": "#00452d",
+                        "on-tertiary-fixed-variant": "#760726",
+                        "inverse-on-surface": "#565555",
+                        "inverse-surface": "#fcf9f8",
+                        "on-primary": "#005a3c",
+                        "secondary-fixed": "#a4d8ff",
+                        "on-secondary-fixed": "#003853",
+                        "on-tertiary-container": "#490013",
+                        "tertiary-fixed": "#ff909d",
+                        "on-error-container": "#ffa8a3",
+                        "primary-container": "#06b77f",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-highest": "#262626",
+                        "surface-container-low": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl shadow-2xl shadow-black/40 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">science</span>
+<input class="bg-surface-container-high border-none rounded-lg pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary w-48 transition-all" placeholder="Quick Search" type="text"/>
+</div>
+<button class="material-symbols-outlined text-emerald-400 hover:text-emerald-300 transition-colors">notifications</button>
+<img alt="Researcher Profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="professional portrait of a research scientist in a minimalist studio setting with cool clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPC9-QalmJvf7uNKIjI25Ja87j1ft3jdqT-c2AwrsTI64PUgrjCMlFYmLNHVtEJjzGy2zrr5teoXWj2AZkQp1E7hUvouS9FfB3y26HI-7UtmxtbCeIJPOeUZEmWaTaFvqzH5rRq4D3hFlrO7xoPEreWgomBnSP_4ZebjYzvrocjLZ7wfmhAOXqgUWwwjIcUGBKiLDF6o3Cmng8S23ioC8UB0lzv6pIA5QFSy8lg5wMqVARIP3e65r5UusxEhuKm6qEckEcdnjGWtK7"/>
+</div>
+</nav>
+<div class="min-h-screen pt-16">
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full bg-surface p-6 md:p-10 overflow-y-auto">
+<!-- Header Section -->
+<div class="max-w-7xl mx-auto mb-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tighter mb-2">Research Facilities</h1>
+<p class="text-on-surface-variant max-w-xl">Centralized management of kinetic and chemical exploration zones. Monitor real-time occupancy and schedule high-precision sessions.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-low px-6 py-4 rounded-xl border border-outline-variant/10">
+<span class="block text-xs text-on-surface-variant uppercase tracking-widest mb-1">Available</span>
+<span class="text-3xl font-bold text-primary font-headline">14</span>
+</div>
+<div class="bg-surface-container-low px-6 py-4 rounded-xl border border-outline-variant/10">
+<span class="block text-xs text-on-surface-variant uppercase tracking-widest mb-1">Occupied</span>
+<span class="text-3xl font-bold text-tertiary font-headline">06</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Search and Filter Bar -->
+<div class="max-w-7xl mx-auto mb-8 bg-surface-container-low p-2 rounded-xl flex flex-wrap items-center gap-3">
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-lg pl-12 pr-4 py-3 text-sm focus:ring-1 focus:ring-primary" placeholder="Search by name, faculty or equipment..." type="text"/>
+</div>
+<div class="flex gap-2">
+<select class="bg-surface-container-high border-none rounded-lg px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary min-w-[140px]">
+<option>All Types</option>
+<option>Chemistry</option>
+<option>Physics</option>
+<option>Biology</option>
+<option>Robotics</option>
+</select>
+<select class="bg-surface-container-high border-none rounded-lg px-4 py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary min-w-[140px]">
+<option>Any Status</option>
+<option>Disponible</option>
+<option>Ocupado</option>
+<option>Mantenimiento</option>
+</select>
+<button class="bg-surface-container-highest p-3 rounded-lg text-on-surface hover:bg-outline-variant transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Labs Grid -->
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Lab Card 1: Available -->
+<div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-primary/30 transition-all duration-300 flex flex-col relative">
+<div class="h-48 overflow-hidden relative">
+<img alt="Organic Chemistry Lab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="a high-tech organic chemistry laboratory with glass beakers and steel workstations in a dim moody light with teal accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj_5jNS568XAbzZw8Wcy7krl40AdL2mrOzc1wW-_GpdXfwqt3caY6WM2YMd6tqNuded8sG8lxEhxu9L5Oy-TZBT1sjis1ISXWaxFONVx3zZcRv60ErIqBKVq4uib0aCug8pylOOaNlz0TuxZ3dJRtWl4JSnaOLIuAUQ5SiuUzl8t4jx4hN-VIedv96p8M9RdtFTBdLE8VALd3zyIipy4WHw3CvGwcm-dil3yfum0qa0dD8u7Y6BZFUkhrEOBGITxwk2YF-29-pItfr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Disponible</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Organic Chemistry</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block C • Wing 4
+                                </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+<p class="font-bold text-on-surface">24 Researchers</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Security Level</p>
+<p class="font-bold text-on-surface">Level 3 (Bio)</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex -space-x-2">
+<img alt="Active Researcher" class="w-6 h-6 rounded-full border border-surface-container" data-alt="close-up headshot of a male scientist with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaLxhgRlXhMm-s5mofaP-Vra0i6aiAYcq-c1q5Fz0q872OPqle5hZMej6QMkpwwmuULXEHBJF_kd1-MveDa7G9IhFXvpW3fuASyh4otMGlTHnTfYgdC5wqDCFW0wZ_MRO-XrL8qkZoW1J17kombUUktjuIBt7RN7HVxj98Rt4X262HXm26w-_SNjaID3wpK_-xTV4SOIcFiBEheyl2CVAsnEW-8dB0YqfPCA_B-OAhh6bBw7_YbDTGOLC1tWoUMhGgMGaQkbcK1q_z"/>
+<img alt="Active Researcher" class="w-6 h-6 rounded-full border border-surface-container" data-alt="headshot of female researcher in neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeJO_LLV2PQm0uWZGSjftIkOxWBYNCEUbmV1bqsBYIaW4E51IMSa5jvOMMmUof7XK4h7MG1TkSI8eHwG5fO79tNsF9CX9h5780by0ADvMC42FFfXbl36KIf6g-iVu07ixrh2eS5CzQnuk9ZnNsTXnGxppRwxSdVGmcatcY2qaYem-VsE1NUeFiDOyB_fsuEf_2NKq81BbuBFvPyNe4F1CJSVzRO7p06_OnAc5Mf6p39qr57jRgrkDqvd7QAsE1GfJGzsiWU1iUqHak"/>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border border-surface-container flex items-center justify-center text-[10px] text-on-surface-variant">+8</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm hover:scale-95 transition-transform">Ver</button>
+</div>
+</div>
+</div>
+<!-- Lab Card 2: Occupied -->
+<div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-tertiary/30 transition-all duration-300 flex flex-col relative">
+<div class="h-48 overflow-hidden relative">
+<img alt="Experimental Physics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="advanced physics lab with laser experiments and dark surroundings with blue glowing equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALP6IAEOpPpDwHT94o8TMH2LsTxw8nJAie-RX-E1RgUJ5Xm3m-lbb0s7xeZZG1NsWF_adVimfLjp4A621W879HvxIcNUpotyl1xW6kHGg3RCfzim2S1s6XyZ3Pc_zLa99tcIKY6BAS5mOWpQuhXqAk1H--KWrphCKt8HdIjchKMKkMAp7VoO5YAoakOjMLTZZgEUN8tQL-c79Tlug1Cg9DW_Bf6SXudXje6EFKu6oiVAq7jRWi710dPVqFHyZNmFo_DB0aiiYCaxXg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Ocupado</div>
+<div class="absolute inset-0 ring-4 ring-tertiary/10 ring-inset"></div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Experimental Physics</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Basement B • Vault 2
+                                </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+<p class="font-bold text-on-surface">12 Researchers</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Current Session</p>
+<p class="font-bold text-secondary">Ends 14:30</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="text-xs text-tertiary font-medium">Session in progress</span>
+</div>
+<button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-lg font-bold text-sm hover:bg-outline-variant transition-colors">Ver</button>
+</div>
+</div>
+</div>
+<!-- Lab Card 3: Maintenance -->
+<div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-on-surface-variant/30 transition-all duration-300 flex flex-col relative opacity-90">
+<div class="h-48 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Molecular Biology" class="w-full h-full object-cover" data-alt="sterile molecular biology lab with centrifuges and white counters in a clean technical look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3KI8QDyzKQ97jtIQ05r4Z2ws5KrsZzK-85CO3wlMAfia1H2fpEXmH0Hhf0c1rUk9HHfDMuHYZ4IFDyIczXnhEquoywo3tAx27NrxXv_qFyD61TB5NbWHKhF9luZpITUTvYU0RoAwlIVqPj--MA-sPTry2cWdy_6cmhi4NrCp1cXwqEVqqV-VtfLPEDpa2PGZbXHySSgHWsXtP7SZid73U7TER2LdTT6T8Q34RAVqq14HVbTNp1mpBFX7xsaSJ0gXeyCeVUT9r_w_t"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-80"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-outline-variant/30">Mantenimiento</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Molecular Biology</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Main Hall • Room 12A
+                                </p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg mb-6 border-l-2 border-outline-variant">
+<p class="text-xs text-on-surface-variant italic font-inter">Facility undergoing periodic calibration of mass spectrometers. Expected return to service: Oct 24th.</p>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Next opening: 48h</span>
+<button class="bg-surface-container-highest text-on-surface/40 px-6 py-2 rounded-lg font-bold text-sm cursor-not-allowed">Ver</button>
+</div>
+</div>
+</div>
+<!-- Lab Card 4: Available -->
+<div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-primary/30 transition-all duration-300 flex flex-col relative">
+<div class="h-48 overflow-hidden relative">
+<img alt="Applied Robotics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="industrial robotics laboratory with robotic arms and yellow safety markings on floor in cinematic dark lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUgS4HnU-me0CmWWTL5g_aBYqwm7YYiBdaulZ7LLzKYnGaFq7q4iDtcHB6dUWA-WF1RuwLgdckLebnEfXjl4ElDeRBmYWxgaIrfOMyMBiL5JQNNCMfkcmIjEhjyIewJ6j7ZUHL8Q1O51NZYEG8j052MdLmArCKZq6wtBLoxnCI1lq1PDRhh3ixyL1cQ1b0Ge7lPBTDi5vnN3cA_mk-UMdeYfVIkOX3wDWWFyzu23ppK4wFIX3GNN2UC3NRyMc4zjYuXIDxYzYbDtfw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Disponible</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Applied Robotics</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block F • Hangar 1
+                                </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+<p class="font-bold text-on-surface">8 Teams</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Equipment</p>
+<p class="font-bold text-on-surface">6-Axis Arms</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">bolt</span>
+<span class="text-xs text-on-surface-variant">High Power Available</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm hover:scale-95 transition-transform">Ver</button>
+</div>
+</div>
+</div>
+<!-- Lab Card 5: Available -->
+<div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-primary/30 transition-all duration-300 flex flex-col relative">
+<div class="h-48 overflow-hidden relative">
+<img alt="Fluid Dynamics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="scientific water tank and fluid measurement instruments with cool blue backlighting in a modern lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH3uOjDZkm9U3OkvNQWnTC5GJI_GRGIag7qlSwMoYr0Ba0AmuZR8ust3qRi4-LZho6sN7RTxF0NuybHgZkKnbp8umn_vP1vGHwfDAyRLKTMeRUzyq8bJuL6olvowAvZCN5BD2TV5M06aFFA5HNRW8BfSL1M8_K44p4759-lC8JVx4VQonQZiK1if6dEF6EK3uXdsOeFlIk-BQBIipUQ1bnWo7oBcy7wk3jXuAplM1uFOzAh3VkWmECrFCDUJHTIpxsNQPonlKZgb0O"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-primary-container text-on-primary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Disponible</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Fluid Dynamics</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block D • Ground Floor
+                                </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+<p class="font-bold text-on-surface">15 Researchers</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Floor Area</p>
+<p class="font-bold text-on-surface">450 m²</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">waves</span>
+<span class="text-xs text-on-surface-variant">Wind Tunnel OK</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-sm hover:scale-95 transition-transform">Ver</button>
+</div>
+</div>
+</div>
+<!-- Lab Card 6: Occupied -->
+<div class="bg-surface-container rounded-xl overflow-hidden group hover:ring-1 ring-tertiary/30 transition-all duration-300 flex flex-col relative">
+<div class="h-48 overflow-hidden relative">
+<img alt="Microelectronics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="cleanroom for microelectronics with technicians in white suits and yellow safety lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIRRUH3WUhvRwMr9wlRc5Zg9LRicsaAWsWD13p54006p_jqmYqfLNobaCI9AWWNMVcgxCRSXKTYlzrqoM3DGd6dEjSdDDD9Tg9aXnRwfqwPHQNXt2dKn4UEIcLW___zTqijHfU8I9by-IlZmGyTpqEnFbvp7HlJqa2-d33spax1xfJeC9k43WZvpK4RRV4yKPH1LMoQU7NVWorrCTmJZOy0xJgE1xtMahsdeH58QdSU5PHXcIWoukTktT_VulI1bddLzzqdjA6A5X3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Ocupado</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Microelectronics</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Block G • Cleanroom 4
+                                </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">Capacity</p>
+<p class="font-bold text-on-surface">6 Researchers</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter mb-1">ISO Class</p>
+<p class="font-bold text-on-surface">Class 5</p>
+</div>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-xs text-on-surface-variant">Classified Research</span>
+</div>
+<button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-lg font-bold text-sm hover:bg-outline-variant transition-colors">Ver</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Responsive Bottom Nav (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-neutral-950/90 backdrop-blur-xl flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-emerald-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>
+<span class="text-[10px] font-medium">Labs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-[10px] font-medium">Bookings</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+<!-- FAB -->
+<a class="fixed bottom-24 right-6 md:bottom-10 md:right-10 w-14 h-14 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 hover:scale-110 transition-transform z-40" href="{{DATA:SCREEN:SCREEN_17}}"><span class="material-symbols-outlined text-2xl">add</span></a>
+</body></html>
+
+<!-- Lab Details -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lab Details | The Kinetic Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#adaaaa",
+                    "surface-container": "#1a1a1a",
+                    "tertiary": "#ff8796",
+                    "surface-bright": "#2c2c2c",
+                    "surface-container-high": "#20201f",
+                    "secondary-fixed-dim": "#81ccff",
+                    "outline-variant": "#484847",
+                    "on-secondary-container": "#f3f8ff",
+                    "primary-dim": "#58e7ab",
+                    "error-dim": "#d7383b",
+                    "secondary-dim": "#17a8ec",
+                    "surface": "#0e0e0e",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "on-tertiary": "#5f001c",
+                    "on-primary-container": "#002919",
+                    "on-primary-fixed-variant": "#006544",
+                    "error-container": "#9f0519",
+                    "inverse-primary": "#006d4a",
+                    "on-error": "#490006",
+                    "on-surface": "#ffffff",
+                    "primary": "#69f6b8",
+                    "tertiary-fixed-dim": "#ff788b",
+                    "tertiary-container": "#fb7185",
+                    "secondary-container": "#006591",
+                    "surface-variant": "#262626",
+                    "surface-tint": "#69f6b8",
+                    "surface-container-lowest": "#000000",
+                    "outline": "#767575",
+                    "on-secondary": "#003047",
+                    "on-tertiary-fixed": "#39000d",
+                    "background": "#0e0e0e",
+                    "secondary": "#34b5fa",
+                    "error": "#ff716c",
+                    "on-background": "#ffffff",
+                    "tertiary-dim": "#fb7185",
+                    "primary-fixed": "#69f6b8",
+                    "primary-fixed-dim": "#58e7ab",
+                    "on-primary-fixed": "#00452d",
+                    "on-tertiary-fixed-variant": "#760726",
+                    "inverse-on-surface": "#565555",
+                    "inverse-surface": "#fcf9f8",
+                    "on-primary": "#005a3c",
+                    "secondary-fixed": "#a4d8ff",
+                    "on-secondary-fixed": "#003853",
+                    "on-tertiary-container": "#490013",
+                    "tertiary-fixed": "#ff909d",
+                    "on-error-container": "#ffa8a3",
+                    "primary-container": "#06b77f",
+                    "surface-dim": "#0e0e0e",
+                    "surface-container-highest": "#262626",
+                    "surface-container-low": "#131313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": [
+                            "Manrope"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Inter"
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(72, 72, 71, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="bg-neutral-950/80 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-emerald-400 font-manrope tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:scale-95 duration-200">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:scale-95 duration-200">notifications</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-emerald-400/20">
+<img alt="Researcher Profile" data-alt="Close up portrait of a professional scientist in a dark modern setting with subtle green rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRVD6PuCY6yy7dwMtF81DyQjF6sDQovNAdUrGLFgadHgEzlLcGyB-sH1Ee9H3-RKIjMYpkDc1oQaZrnWRS1UYSb_tKe26594fw1rBgPeG93McaCDQNuHxIULtcMdTDbqAmKagFS-GVt3xikthUuMm89mV6atUhtsnI26GQ1g_hx5EO6UONuLA4FMXUyWocmswKJZaN5QDJ629Z9FO81lkRFfMIFMdxh_T1OY61lKBzFvO9mukj6pr_pyGokaPNgl1OJeFBBbVJPp3V"/>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<!-- Breadcrumb & Navigation -->
+<div class="mb-8 flex items-center gap-2 text-on-surface-variant group">
+<a class="flex items-center gap-2 hover:text-primary transition-colors" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+<span class="text-sm font-label uppercase tracking-widest">Laboratorios / Química Orgánica</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Lab Identity & Stats -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Lab Header Card -->
+<div class="bg-surface-container p-8 rounded-xl ghost-border relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-xs font-mono text-primary/40">ID: #8829-X</span>
+</div>
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="biotech">biotech</span>
+</div>
+<h1 class="text-4xl font-headline font-extrabold tracking-tight mb-2">Química Orgánica</h1>
+<p class="text-secondary font-mono text-lg mb-6">QO-201</p>
+<div class="space-y-4 pt-6 border-t border-outline-variant/20">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">groups</span> Capacidad
+                            </span>
+<span class="font-bold">24 Personas</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span> Equipos
+                            </span>
+<span class="font-bold">12 Estaciones</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span> Uso mensual
+                            </span>
+<span class="text-primary font-bold">84%</span>
+</div>
+</div>
+</div>
+<!-- Laboratory Image/Thumbnail -->
+<div class="rounded-xl overflow-hidden aspect-video relative group">
+<img alt="Laboratory interior" class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" data-alt="High-tech organic chemistry laboratory with glass beakers, stainless steel surfaces, and ambient emerald green lighting in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLwEvnnbENRruk3oCgwM1hUH-9rA2n6S0UUHHSiMESxVnHCI76femhlKrzphyAxQHOxYpml8iHOKPNzbs1_c46OnR4oZPZY8RDdRRS1CXqrirlRPFhnV-wo-folw4yCoQFXkzZ34RrbvhtBz8wOccWoS6NNqOPr7WS5VqyMDQm4tnsSpF8an9EXn2bXSrsd3SJB603C0T_JBmj22W2nPewX15GpDyBby1ArfbqyUKxgKqeLR31ZoJZOSzYtsahZ55rjPgirI5EbOSh"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-primary/20 backdrop-blur-md text-primary px-3 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span> VISTA EN VIVO
+                        </span>
+</div>
+</div>
+</div>
+<!-- Right Column: Availability Grid -->
+<div class="lg:col-span-8 space-y-6">
+<div class="bg-surface-container p-8 rounded-xl ghost-border">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h2 class="text-2xl font-headline font-bold">Disponibilidad semanal</h2>
+<p class="text-on-surface-variant text-sm mt-1">Semana del 14 al 20 de Octubre, 2024</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-surface-variant rounded-sm"></div>
+<span class="text-xs text-on-surface-variant">Libre</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-tertiary-container rounded-sm"></div>
+<span class="text-xs text-on-surface-variant">Ocupado</span>
+</div>
+</div>
+</div>
+<!-- Time Slot Grid -->
+<div class="grid grid-cols-[auto_1fr] gap-4 overflow-x-auto">
+<!-- Hours Column -->
+<div class="flex flex-col gap-1 pt-10">
+<div class="h-16 flex items-center justify-end pr-4 text-xs font-label text-on-surface-variant uppercase tracking-tighter">08:00 - 10:00</div>
+<div class="h-16 flex items-center justify-end pr-4 text-xs font-label text-on-surface-variant uppercase tracking-tighter">10:00 - 12:00</div>
+<div class="h-16 flex items-center justify-end pr-4 text-xs font-label text-on-surface-variant uppercase tracking-tighter">12:00 - 14:00</div>
+<div class="h-16 flex items-center justify-end pr-4 text-xs font-label text-on-surface-variant uppercase tracking-tighter">14:00 - 16:00</div>
+<div class="h-16 flex items-center justify-end pr-4 text-xs font-label text-on-surface-variant uppercase tracking-tighter">16:00 - 18:00</div>
+</div>
+<!-- Days Columns -->
+<div class="grid grid-cols-5 gap-1 min-w-[600px]">
+<!-- Day Headers -->
+<div class="text-center pb-4 text-xs font-label text-on-surface-variant uppercase tracking-[0.2em]">Lun</div>
+<div class="text-center pb-4 text-xs font-label text-on-surface-variant uppercase tracking-[0.2em]">Mar</div>
+<div class="text-center pb-4 text-xs font-label text-on-surface-variant uppercase tracking-[0.2em]">Mie</div>
+<div class="text-center pb-4 text-xs font-label text-on-surface-variant uppercase tracking-[0.2em]">Jue</div>
+<div class="text-center pb-4 text-xs font-label text-on-surface-variant uppercase tracking-[0.2em]">Vie</div>
+<!-- Row 1: 08-10 -->
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">BIOTEC-3</span>
+</div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">QUIM-A1</span>
+</div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<!-- Row 2: 10-12 -->
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">LAB-GEN</span>
+</div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">PRO-TEC</span>
+</div>
+<!-- Row 3: 12-14 -->
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">MT-440</span>
+</div>
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">MT-440</span>
+</div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<!-- Row 4: 14-16 -->
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">RESERVED</span>
+</div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-tertiary-container/30 border border-tertiary/20 rounded-sm flex items-center justify-center group relative cursor-not-allowed">
+<span class="text-[10px] text-on-tertiary-container font-bold opacity-0 group-hover:opacity-100 transition-opacity">DOC-LAB</span>
+</div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<!-- Row 5: 16-18 -->
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+<div class="h-16 bg-surface-variant hover:bg-primary/20 transition-colors rounded-sm cursor-pointer border border-transparent hover:border-primary/40"></div>
+</div>
+</div>
+</div>
+<!-- Technical Details Bento Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container p-6 rounded-xl ghost-border">
+<h3 class="font-headline font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">inventory_2</span>
+                            Recursos Disponibles
+                        </h3>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<span>Espectrómetro de masas</span>
+<span class="text-primary material-symbols-outlined text-sm">check_circle</span>
+</li>
+<li class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<span>Centrífuga de alta velocidad</span>
+<span class="text-primary material-symbols-outlined text-sm">check_circle</span>
+</li>
+<li class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<span>Campana de extracción</span>
+<span class="text-primary material-symbols-outlined text-sm">check_circle</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container p-6 rounded-xl ghost-border">
+<h3 class="font-headline font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">security</span>
+                            Protocolos de Seguridad
+                        </h3>
+<div class="space-y-2">
+<div class="flex items-start gap-3 p-3 bg-error-container/10 rounded-lg">
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+<p class="text-xs">Uso obligatorio de bata blanca y gafas de seguridad en todo momento.</p>
+</div>
+<div class="flex items-start gap-3 p-3 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">info</span>
+<p class="text-xs">Prohibido el ingreso de alimentos o bebidas al recinto.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background/90 to-transparent z-40">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="hidden md:block">
+<p class="text-on-surface-variant text-sm">Selecciona un bloque en el calendario para confirmar tu horario.</p>
+</div>
+<a class="w-full md:w-auto bg-primary-fixed hover:scale-105 active:scale-95 transition-all duration-300 text-on-primary-fixed font-headline font-extrabold px-12 py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg shadow-primary/20" href="{{DATA:SCREEN:SCREEN_22}}">
+<span class="material-symbols-outlined">calendar_add_on</span>
+                Reservar este laboratorio
+            </a>
+</div>
+</div>
+</body></html>
+
+<!-- Reportes y Estadísticas -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reportes y Estadísticas | The Kinetic Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#ffffff",
+                        "primary-fixed-dim": "#58e7ab",
+                        "on-tertiary-fixed-variant": "#760726",
+                        "primary-dim": "#58e7ab",
+                        "on-surface-variant": "#adaaaa",
+                        "on-tertiary-container": "#490013",
+                        "surface-variant": "#262626",
+                        "error-container": "#9f0519",
+                        "surface-container-highest": "#262626",
+                        "on-secondary-container": "#f3f8ff",
+                        "error-dim": "#d7383b",
+                        "on-primary-fixed": "#00452d",
+                        "primary": "#69f6b8",
+                        "on-primary": "#005a3c",
+                        "outline-variant": "#484847",
+                        "on-error": "#490006",
+                        "on-primary-container": "#002919",
+                        "tertiary-dim": "#fb7185",
+                        "on-secondary-fixed-variant": "#00567c",
+                        "on-secondary": "#003047",
+                        "inverse-on-surface": "#565555",
+                        "secondary-fixed": "#a4d8ff",
+                        "surface-tint": "#69f6b8",
+                        "primary-container": "#06b77f",
+                        "secondary-container": "#006591",
+                        "outline": "#767575",
+                        "surface-dim": "#0e0e0e",
+                        "secondary": "#34b5fa",
+                        "surface-container-lowest": "#000000",
+                        "on-background": "#ffffff",
+                        "background": "#0e0e0e",
+                        "on-secondary-fixed": "#003853",
+                        "on-primary-fixed-variant": "#006544",
+                        "primary-fixed": "#69f6b8",
+                        "surface-container-high": "#20201f",
+                        "tertiary-fixed": "#ff909d",
+                        "surface": "#0e0e0e",
+                        "secondary-dim": "#17a8ec",
+                        "tertiary-fixed-dim": "#ff788b",
+                        "on-tertiary": "#5f001c",
+                        "tertiary-container": "#fb7185",
+                        "on-error-container": "#ffa8a3",
+                        "secondary-fixed-dim": "#81ccff",
+                        "surface-container": "#1a1a1a",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "inverse-surface": "#fcf9f8",
+                        "error": "#ff716c",
+                        "tertiary": "#ff8796",
+                        "inverse-primary": "#006d4a",
+                        "on-tertiary-fixed": "#39000d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #0e0e0e; color: #ffffff; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-header { backdrop-filter: blur(12px); }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    </style>
+</head>
+<body class="min-h-screen bg-background overflow-x-hidden">
+<main class="w-full min-w-0 flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold text-emerald-400 font-manrope tracking-tighter">The Kinetic Laboratory</h1>
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-1.5 ml-4">
+<span class="material-symbols-outlined text-neutral-500 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface-variant w-48 placeholder-neutral-600" placeholder="Buscar reportes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-neutral-400 hover:text-emerald-300 transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</button>
+<button class="text-neutral-400 hover:text-emerald-300 transition-colors duration-300 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<img alt="Researcher Profile" class="w-8 h-8 rounded-full border border-emerald-400/30" data-alt="Close up portrait of a male professional researcher in a clean studio environment with sharp focus and professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUU1J2suRjacr4Vs9_aVcWMsrGYDAghEmlb8tt5xVHGQK8TTGnuU6yOdMOBu8V7XqC4ehLVBTK1hHUR49OZxTPFjVrf1JfxNehdsSWYS1Gp5hCZd89Bi3WGN7rliM5V_7Az7YqE1jYrR5ToGVc9JsEhqTrz9tTqUdM9svRy3TSXcPgrCxiCHvxhnajBLmdNvujMcethQm4U8vT6h1ocIauIqK5wXbJl8Qd3O_9vUv3Xv6rBMO0aa2DacFFZ2Al9VofpiYml8wwba2t"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="mt-16 p-6 md:p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tighter text-on-surface">Reportes y Estadísticas</h2>
+<p class="text-on-surface-variant mt-1">Análisis detallado del rendimiento de laboratorio y uso de recursos.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container hover:bg-surface-container-high text-on-surface px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 border border-outline-variant/15 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_month">calendar_month</span>
+                        Últimos 30 días
+                    </button>
+<button class="bg-primary-container text-on-primary-container hover:brightness-105 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                        Exportar PDF
+                    </button>
+</div>
+</section>
+<!-- Summary Cards Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl border-b-2 border-primary-dim/20 shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg" data-icon="bookmark_check">bookmark_check</span>
+<span class="text-emerald-400 text-xs font-bold bg-emerald-400/10 px-2 py-0.5 rounded-full">+12.5%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-medium mb-1">Reservas Totales</h3>
+<div class="text-4xl font-extrabold text-on-surface tracking-tight">1,248</div>
+<p class="text-neutral-600 text-xs mt-2 italic">Actualizado hace 5 min</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-b-2 border-secondary/20 shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary/10 rounded-lg" data-icon="inventory_2">inventory_2</span>
+<span class="text-secondary text-xs font-bold bg-secondary/10 px-2 py-0.5 rounded-full">Óptimo</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-medium mb-1">Equipos en Uso</h3>
+<div class="text-4xl font-extrabold text-on-surface tracking-tight">84%</div>
+<p class="text-neutral-600 text-xs mt-2 italic">De un total de 156 unidades</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-b-2 border-tertiary/20 shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary p-2 bg-tertiary/10 rounded-lg" data-icon="group">group</span>
+<span class="text-tertiary text-xs font-bold bg-tertiary/10 px-2 py-0.5 rounded-full">-2.4%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-medium mb-1">Ocupación Media</h3>
+<div class="text-4xl font-extrabold text-on-surface tracking-tight">72.1<span class="text-xl font-medium">h</span></div>
+<p class="text-neutral-600 text-xs mt-2 italic">Promedio por investigador/mes</p>
+</div>
+</section>
+<!-- Main Charts Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Bar Chart: Most Used Labs -->
+<div class="lg:col-span-8 bg-surface-container p-6 rounded-xl relative overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Uso de Laboratorios por Categoría</h3>
+<p class="text-sm text-on-surface-variant">Comparativa de horas reservadas en el mes actual</p>
+</div>
+<span class="material-symbols-outlined text-neutral-600" data-icon="more_vert">more_vert</span>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-4">
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 90%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">Bio-Tech</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-secondary-container rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 65%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">Kinetic A</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-tertiary-container rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 40%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">Chem-L1</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-highest rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 80%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">Optics</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary-dim rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 55%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">Robotics</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-secondary-dim rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 30%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">Micro-E</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-surface-container-highest rounded-t-lg transition-all duration-300 group-hover:brightness-125" style="height: 70%;"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">General</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4 border-t border-outline-variant/10 pt-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-xs text-on-surface-variant">Pico máximo: 14:00 - 17:00</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs text-on-surface-variant">Total acumulado: 1,840h</span>
+</div>
+</div>
+</div>
+<!-- Specialized Reports Panel -->
+<div class="lg:col-span-4 space-y-4">
+<h3 class="text-lg font-bold text-on-surface px-1">Reportes Rápidos</h3>
+<button class="w-full p-4 bg-surface-container-low hover:bg-surface-container rounded-xl flex items-center gap-4 transition-all group text-left">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 duration-200">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-1">
+<div class="text-on-surface font-semibold text-sm">Uso de Consumibles</div>
+<div class="text-on-surface-variant text-xs">Inventario y reposición</div>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full p-4 bg-surface-container-low hover:bg-surface-container rounded-xl flex items-center gap-4 transition-all group text-left">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 duration-200">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<div class="flex-1">
+<div class="text-on-surface font-semibold text-sm">Historial de Incidencias</div>
+<div class="text-on-surface-variant text-xs">Mantenimiento y errores</div>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full p-4 bg-surface-container-low hover:bg-surface-container rounded-xl flex items-center gap-4 transition-all group text-left">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:scale-110 duration-200">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<div class="text-on-surface font-semibold text-sm">Costos de Operación</div>
+<div class="text-on-surface-variant text-xs">Resumen financiero mensual</div>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mt-6 p-4 rounded-xl bg-gradient-to-br from-neutral-900 to-neutral-800 border border-emerald-400/10">
+<div class="flex items-center gap-2 text-emerald-400 mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-xs font-bold tracking-wider uppercase">AI Insights</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                            "Se proyecta un incremento del 15% en el uso de Bio-Tech para la próxima semana. Sugerimos revisar stock de reactivos."
+                        </p>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section class="bg-surface-container p-6 rounded-xl">
+<div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">
+<h3 class="text-lg font-bold text-on-surface tracking-tight">Actividad de Laboratorios Reciente</h3>
+<div class="flex gap-2">
+<div class="relative">
+<input class="bg-surface-container-low border-outline-variant/30 text-xs rounded-lg py-2 px-8 focus:ring-primary focus:border-primary w-48" placeholder="Filtrar por lab..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-2 text-sm text-neutral-600" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-neutral-500 border-b border-outline-variant/10">
+<th class="pb-3 font-medium">Laboratorio</th>
+<th class="pb-3 font-medium">Coordinador</th>
+<th class="pb-3 font-medium">Estado</th>
+<th class="pb-3 font-medium text-right">Sesiones</th>
+<th class="pb-3 font-medium text-right">Uso Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="group hover:bg-neutral-800/50 transition-colors">
+<td class="py-4 font-semibold text-on-surface">Kinetic Lab A-01</td>
+<td class="py-4 text-on-surface-variant">Dr. Aris Thorne</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold">Disponible</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">42</td>
+<td class="py-4 text-right text-on-surface-variant">156.4h</td>
+</tr>
+<tr class="group hover:bg-neutral-800/50 transition-colors">
+<td class="py-4 font-semibold text-on-surface">Bio-Molecular X</td>
+<td class="py-4 text-on-surface-variant">Dra. Sarah Jenks</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container text-[10px] font-bold">Ocupado</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">28</td>
+<td class="py-4 text-right text-on-surface-variant">210.8h</td>
+</tr>
+<tr class="group hover:bg-neutral-800/50 transition-colors">
+<td class="py-4 font-semibold text-on-surface">Robotics Primary</td>
+<td class="py-4 text-on-surface-variant">Ing. Marcus Cole</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold">Mantenimiento</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">15</td>
+<td class="py-4 text-right text-on-surface-variant">45.0h</td>
+</tr>
+<tr class="group hover:bg-neutral-800/50 transition-colors">
+<td class="py-4 font-semibold text-on-surface">Optics Arena</td>
+<td class="py-4 text-on-surface-variant">Dr. Felix Vane</td>
+<td class="py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold">Disponible</span>
+</td>
+<td class="py-4 text-right text-on-surface-variant">36</td>
+<td class="py-4 text-right text-on-surface-variant">188.2h</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-neutral-900 border-t border-neutral-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-neutral-400">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="text-[10px]">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-neutral-400">
+<span class="material-symbols-outlined text-xl" data-icon="biotech">biotech</span>
+<span class="text-[10px]">Labs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-emerald-400">
+<span class="material-symbols-outlined text-xl" data-icon="analytics">analytics</span>
+<span class="text-[10px]">Reports</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-neutral-400">
+<span class="material-symbols-outlined text-xl" data-icon="person">person</span>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+</body></html>
+
+<!-- Student Dashboard -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Kinetic Laboratory - Carlos López</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#adaaaa",
+                        "surface-container": "#1a1a1a",
+                        "tertiary": "#ff8796",
+                        "surface-bright": "#2c2c2c",
+                        "surface-container-high": "#20201f",
+                        "secondary-fixed-dim": "#81ccff",
+                        "outline-variant": "#484847",
+                        "on-secondary-container": "#f3f8ff",
+                        "primary-dim": "#58e7ab",
+                        "error-dim": "#d7383b",
+                        "secondary-dim": "#17a8ec",
+                        "surface": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#00567c",
+                        "on-tertiary": "#5f001c",
+                        "on-primary-container": "#002919",
+                        "on-primary-fixed-variant": "#006544",
+                        "error-container": "#9f0519",
+                        "inverse-primary": "#006d4a",
+                        "on-error": "#490006",
+                        "on-surface": "#ffffff",
+                        "primary": "#69f6b8",
+                        "tertiary-fixed-dim": "#ff788b",
+                        "tertiary-container": "#fb7185",
+                        "secondary-container": "#006591",
+                        "surface-variant": "#262626",
+                        "surface-tint": "#69f6b8",
+                        "surface-container-lowest": "#000000",
+                        "outline": "#767575",
+                        "on-secondary": "#003047",
+                        "on-tertiary-fixed": "#39000d",
+                        "background": "#0e0e0e",
+                        "secondary": "#34b5fa",
+                        "error": "#ff716c",
+                        "on-background": "#ffffff",
+                        "tertiary-dim": "#fb7185",
+                        "primary-fixed": "#69f6b8",
+                        "primary-fixed-dim": "#58e7ab",
+                        "on-primary-fixed": "#00452d",
+                        "on-tertiary-fixed-variant": "#760726",
+                        "inverse-on-surface": "#565555",
+                        "inverse-surface": "#fcf9f8",
+                        "on-primary": "#005a3c",
+                        "secondary-fixed": "#a4d8ff",
+                        "on-secondary-fixed": "#003853",
+                        "on-tertiary-container": "#490013",
+                        "tertiary-fixed": "#ff909d",
+                        "on-error-container": "#ffa8a3",
+                        "primary-container": "#06b77f",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-highest": "#262626",
+                        "surface-container-low": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl shadow-2xl shadow-black/40 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 hover:text-emerald-300 transition-colors duration-200">
+<span class="material-symbols-outlined">science</span>
+</button>
+<button class="text-emerald-400 hover:text-emerald-300 transition-colors duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 ml-2 pl-4 border-l border-outline-variant/30">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Carlos López</p>
+<p class="text-xs text-on-surface-variant leading-none mt-1">Student Researcher</p>
+</div>
+<img alt="Researcher Profile" class="w-10 h-10 rounded-full border border-primary/20 object-cover" data-alt="Close-up portrait of a professional male researcher in a modern dark setting with soft teal ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+</div>
+</nav>
+<div class="pt-16 min-h-screen">
+<!-- Main Content -->
+<main class="flex-1 p-6 md:p-10 max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-10">
+<h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tighter mb-2">Bienvenido, Carlos</h1>
+<p class="text-on-surface-variant max-w-2xl font-body">Tu sesión de investigación en el Laboratorio de Dinámica de Fluidos comienza en 45 minutos. Asegúrate de revisar los protocolos de seguridad.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Resumen del día (Stats Section) -->
+<section class="md:col-span-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-4">science</span>
+<h3 class="text-3xl font-bold font-headline">12</h3>
+<p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Labs available</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-4">calendar_today</span>
+<h3 class="text-3xl font-bold font-headline">03</h3>
+<p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Active bookings</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary mb-4">precision_manufacturing</span>
+<h3 class="text-3xl font-bold font-headline">08</h3>
+<p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Equipment items</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-dim mb-4">pending_actions</span>
+<h3 class="text-3xl font-bold font-headline">01</h3>
+<p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mt-1">Pending requests</p>
+</div>
+</section>
+<!-- Acciones rápidas -->
+<section class="md:col-span-4 bg-surface-container-high rounded-xl p-6 flex flex-col justify-between border border-outline-variant/10">
+<h2 class="text-lg font-bold font-headline mb-4">Acciones rápidas</h2>
+<div class="grid grid-cols-3 gap-3">
+<a class="flex flex-col items-center justify-center p-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors group" href="{{DATA:SCREEN:SCREEN_17}}">
+<span class="material-symbols-outlined text-primary mb-2 group-hover:scale-110 duration-200">add_task</span>
+<span class="text-[10px] font-bold text-center leading-tight">Reservar Lab</span>
+</a>
+<a class="flex flex-col items-center justify-center p-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors group" href="{{DATA:SCREEN:SCREEN_16}}">
+<span class="material-symbols-outlined text-secondary mb-2 group-hover:scale-110 duration-200">inventory_2</span>
+<span class="text-[10px] font-bold text-center leading-tight">Pedir Equipo</span>
+</a>
+<button class="flex flex-col items-center justify-center p-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition-colors group">
+<span class="material-symbols-outlined text-tertiary mb-2 group-hover:scale-110 duration-200">history_edu</span>
+<span class="text-[10px] font-bold text-center leading-tight">Historial</span>
+</button>
+</div>
+</section>
+<!-- Próximas reservas (Main Activity) -->
+<section class="md:col-span-12 lg:col-span-9 bg-surface-container p-1 rounded-xl overflow-hidden">
+<div class="p-6 pb-2 flex justify-between items-end">
+<h2 class="text-xl font-bold font-headline">Próximas reservas</h2>
+<button class="text-xs text-primary font-bold hover:underline">Ver calendario completo</button>
+</div>
+<div class="mt-4">
+<table class="w-full text-left border-separate border-spacing-y-2 px-4">
+<thead>
+<tr class="text-on-surface-variant text-[10px] font-label uppercase tracking-widest">
+<th class="pb-2 px-4 font-normal">Laboratorio</th>
+<th class="pb-2 px-4 font-normal">Horario</th>
+<th class="pb-2 px-4 font-normal">Estado</th>
+<th class="pb-2 px-4 font-normal text-right">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-neutral-900/50 hover:bg-neutral-800/50 transition-colors">
+<td class="py-4 px-4 rounded-l-lg border-y border-l border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary shadow-lg shadow-secondary/20"><a class="hover:text-primary transition-colors" href="{{DATA:SCREEN:SCREEN_21}}">
+<p class="font-bold text-sm">Dinámica de Fluidos B</p>
+<p class="text-xs text-on-surface-variant">Estación 4 - Sensor Pitot</p>
+</a></div>
+<div><a class="hover:text-primary transition-colors" href="{{DATA:SCREEN:SCREEN_21}}">
+<p class="font-bold text-sm">Dinámica de Fluidos B</p>
+<p class="text-xs text-on-surface-variant">Estación 4 - Sensor Pitot</p>
+</a></div>
+</div>
+</td>
+<td class="py-4 px-4 border-y border-outline-variant/10">
+<div class="flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">schedule</span>
+                                            Today, 14:30 - 17:00
+                                        </div>
+</td>
+<td class="py-4 px-4 border-y border-outline-variant/10">
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] font-extrabold uppercase rounded tracking-wider">Confirmada</span>
+</td>
+<td class="py-4 px-4 border-y border-r border-outline-variant/10 rounded-r-lg text-right">
+<button class="text-on-surface-variant hover:text-white"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="bg-neutral-900/50 hover:bg-neutral-800/50 transition-colors">
+<td class="py-4 px-4 rounded-l-lg border-y border-l border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div>
+<p class="font-bold text-sm">Microscopía Electrónica</p>
+<p class="text-xs text-on-surface-variant">Sala 102 - SEM Unit</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 border-y border-outline-variant/10">
+<div class="flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">schedule</span>
+                                            Tomorrow, 09:00 - 11:00
+                                        </div>
+</td>
+<td class="py-4 px-4 border-y border-outline-variant/10">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-extrabold uppercase rounded tracking-wider">Pendiente</span>
+</td>
+<td class="py-4 px-4 border-y border-r border-outline-variant/10 rounded-r-lg text-right">
+<button class="text-on-surface-variant hover:text-white"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Sidebar Metric / Info Card -->
+<section class="hidden lg:block lg:col-span-3 bg-secondary-container text-on-secondary-container rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10 h-full flex flex-col">
+<h3 class="font-headline font-extrabold text-2xl leading-tight mb-4">Nivel de Precisión</h3>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="text-5xl font-black">98</span>
+<span class="text-xl font-bold">%</span>
+</div>
+<p class="text-xs opacity-80 mb-6">Tus protocolos de limpieza y calibración están un 15% por encima de la media semanal.</p>
+<div class="mt-auto">
+<div class="w-full bg-black/20 h-1.5 rounded-full mb-4">
+<div class="bg-white h-full rounded-full w-[98%]"></div>
+</div>
+<button class="w-full py-2 bg-on-secondary-container text-secondary-container font-bold rounded-lg text-sm hover:bg-white transition-colors">
+                                Ver analíticas
+                            </button>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-neutral-950/90 backdrop-blur-lg flex justify-around items-center border-t border-neutral-800/50 z-50">
+<button class="flex flex-col items-center gap-1 text-emerald-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Dash</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-neutral-500">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Labs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-neutral-500">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Book</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-neutral-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</button>
+</div>
+</body></html>
+
+<!-- Login Screen -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LabSystem - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(26, 26, 26, 0.7);
+        }
+        .obsidian-gradient {
+            background: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 100%);
+        }
+        .signature-button {
+            background: linear-gradient(to bottom right, #69f6b8, #06b77f);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(72, 72, 71, 0.25);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#adaaaa",
+                      "surface-container": "#1a1a1a",
+                      "tertiary": "#ff8796",
+                      "surface-bright": "#2c2c2c",
+                      "surface-container-high": "#20201f",
+                      "secondary-fixed-dim": "#81ccff",
+                      "outline-variant": "#484847",
+                      "on-secondary-container": "#f3f8ff",
+                      "primary-dim": "#58e7ab",
+                      "error-dim": "#d7383b",
+                      "secondary-dim": "#17a8ec",
+                      "surface": "#0e0e0e",
+                      "on-secondary-fixed-variant": "#00567c",
+                      "on-tertiary": "#5f001c",
+                      "on-primary-container": "#002919",
+                      "on-primary-fixed-variant": "#006544",
+                      "error-container": "#9f0519",
+                      "inverse-primary": "#006d4a",
+                      "on-error": "#490006",
+                      "on-surface": "#ffffff",
+                      "primary": "#69f6b8",
+                      "tertiary-fixed-dim": "#ff788b",
+                      "tertiary-container": "#fb7185",
+                      "secondary-container": "#006591",
+                      "surface-variant": "#262626",
+                      "surface-tint": "#69f6b8",
+                      "surface-container-lowest": "#000000",
+                      "outline": "#767575",
+                      "on-secondary": "#003047",
+                      "on-tertiary-fixed": "#39000d",
+                      "background": "#0e0e0e",
+                      "secondary": "#34b5fa",
+                      "error": "#ff716c",
+                      "on-background": "#ffffff",
+                      "tertiary-dim": "#fb7185",
+                      "primary-fixed": "#69f6b8",
+                      "primary-fixed-dim": "#58e7ab",
+                      "on-primary-fixed": "#00452d",
+                      "on-tertiary-fixed-variant": "#760726",
+                      "inverse-on-surface": "#565555",
+                      "inverse-surface": "#fcf9f8",
+                      "on-primary": "#005a3c",
+                      "secondary-fixed": "#a4d8ff",
+                      "on-secondary-fixed": "#003853",
+                      "on-tertiary-container": "#490013",
+                      "tertiary-fixed": "#ff909d",
+                      "on-error-container": "#ffa8a3",
+                      "primary-container": "#06b77f",
+                      "surface-dim": "#0e0e0e",
+                      "surface-container-highest": "#262626",
+                      "surface-container-low": "#131313"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary/30 min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Background Texture -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] bg-secondary/5 blur-[120px] rounded-full"></div>
+<div class="absolute inset-0 opacity-[0.03]" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFd5IZ5kteNQWA6TKGgjOGWEIL6JrU6fRThiLS5ZZtKt8LGBclz2mhAzWvjqASREcSSRYCD9NrBj6Z4ApPXVvYgzeQe59OMg_Q3tTkWy8wxINdhnLM1CEqJz6ZJ00_iCC1_4BnNGzKt6T6-FIpHBEUDLcm5JFz0lBFUJWWR2JRa4_3sc82hgYDTZb7hbIKFJFIIIt4y4GeAJzODOKSTIuaivHY2h4t579_f_nsTiyeVhQQXSGmmtKW2O1Ua9gbiQ9qw_eIiPC0STS7");'></div>
+</div>
+<!-- Login Shell -->
+<main class="relative z-10 w-full max-w-[440px]">
+<div class="surface-container rounded-xl shadow-2xl shadow-black/60 border border-outline-variant/10 overflow-hidden">
+<!-- Header Section -->
+<div class="px-10 pt-12 pb-8 text-center">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-surface-container-high border border-outline-variant/20 mb-6 shadow-lg shadow-black/20">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="biotech" style="">biotech</span>
+</div>
+<h1 class="font-headline text-3xl font-extrabold tracking-tighter text-on-surface mb-2" style="">LabSystem</h1>
+<p class="text-on-surface-variant text-sm font-medium tracking-wide" style="">Gestión de laboratorios universitarios</p>
+</div>
+<!-- Form Section -->
+<form action="#" class="px-10 pb-12 space-y-6" method="POST">
+<!-- Email Field -->
+<div class="space-y-1.5">
+<label class="block text-[11px] uppercase tracking-[0.1em] font-bold text-on-surface-variant ml-1" for="email" style="">Correo Institucional</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors duration-200 text-xl" data-icon="mail" style="">mail</span>
+<input class="w-full h-12 bg-surface-container-high border-b border-outline-variant/30 focus:border-primary text-on-surface pl-12 pr-4 transition-all duration-300 outline-none placeholder:text-on-surface-variant/40" id="email" name="email" placeholder="dwdwdddwdw" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center px-1">
+<label class="block text-[11px] uppercase tracking-[0.1em] font-bold text-on-surface-variant" for="password" style="">Contraseña</label>
+<a class="text-[11px] font-bold text-secondary hover:text-secondary-fixed transition-colors duration-200" href="#" style="">¿Olvidaste tu contraseña?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors duration-200 text-xl" data-icon="lock" style="">lock</span>
+<input class="w-full h-12 bg-surface-container-high border-b border-outline-variant/30 focus:border-primary text-on-surface pl-12 pr-12 transition-all duration-300 outline-none placeholder:text-on-surface-variant/40" id="password" name="password" placeholder="wdwdwdwd" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" style="" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="visibility" style="">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center space-x-2 pt-1">
+<input class="w-4 h-4 rounded border-outline-variant/50 bg-surface-container text-primary focus:ring-primary focus:ring-offset-surface" id="remember" type="checkbox"/>
+<label class="text-xs text-on-surface-variant font-medium select-none" for="remember" style="">Recordar dispositivo</label>
+</div>
+<!-- Submit Button -->
+<a class="signature-button w-full h-12 rounded-lg flex items-center justify-center space-x-2 group active:scale-[0.98] transition-transform duration-200 shadow-xl shadow-primary/10" href="{{DATA:SCREEN:SCREEN_20}}">
+<span class="text-on-primary-fixed font-bold tracking-tight">Iniciar sesión</span>
+<span class="material-symbols-outlined text-on-primary-fixed text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</form>
+<!-- Footer Section -->
+<div class="bg-surface-container-low/50 py-6 px-10 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant" style="">Lab Nodes Active</span>
+</div>
+<a class="flex items-center space-x-1.5 text-[11px] font-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="#" style="">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline" style="">help_outline</span>
+<span class="" style="">SOPORTE TÉCNICO</span>
+</a>
+</div>
+</div>
+<!-- System Message -->
+<div class="mt-8 text-center px-4">
+<p class="text-xs text-on-surface-variant/60 leading-relaxed italic" style="">
+                El acceso a este sistema está restringido a personal y estudiantes autorizados. 
+                Toda actividad está siendo monitoreada bajo los protocolos de seguridad de la red universitaria.
+            </p>
+</div>
+</main>
+<!-- Decorative Image Panel (Hidden on Mobile) -->
+<div class="fixed top-0 right-0 h-full w-[35%] hidden xl:block border-l border-outline-variant/10">
+<div class="absolute inset-0 bg-neutral-950/40 z-10"></div>
+<img alt="Modern research laboratory" class="w-full h-full object-cover object-center grayscale contrast-125 opacity-40" data-alt="Modern high-tech chemistry laboratory with blue neon lighting, glass beakers, and scientific equipment in a dark sleek environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzuidPNZG5gT6s8szqpMQH27juS_Bev39wduU0TyEcuhJMixd4dy_EBW0gqEPN6dYIfFwlFlR4dyXwFT7GMlE2QIguw1xcaAk4YnATTWseNWiDnusncGL2NV5VeazEiYAzTHKTVdq6V2Y9tHIPTuXRc2fjrDkw032r82vEGqEEcuMwjH21-pxpxWP8yU1BOQ0sGki9YyCkLIqIdcqjepniy0cRGrdvWzG_jOB1172HFV4NLIE_0i9OfYOxgxuj-2apOImqxjwEavM6" style=""/>
+<div class="absolute bottom-12 left-12 right-12 z-20">
+<div class="space-y-4">
+<div class="h-1 w-24 bg-primary"></div>
+<h2 class="font-headline text-4xl font-bold tracking-tighter max-w-xs leading-[1.1]" style="">
+                    The Future of Research Management.
+                </h2>
+<p class="text-on-surface-variant max-w-sm text-sm" style="">
+                    Connect, schedule, and analyze your experiments across all university facilities with our precision-engineered platform.
+                </p>
+</div>
+</div>
+</div>
+</body></html>
+
+<!-- Equipos de Laboratorio -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Equipos de Laboratorio | The Kinetic Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#ffffff",
+                    "primary-fixed-dim": "#58e7ab",
+                    "on-tertiary-fixed-variant": "#760726",
+                    "primary-dim": "#58e7ab",
+                    "on-surface-variant": "#adaaaa",
+                    "on-tertiary-container": "#490013",
+                    "surface-variant": "#262626",
+                    "error-container": "#9f0519",
+                    "surface-container-highest": "#262626",
+                    "on-secondary-container": "#f3f8ff",
+                    "error-dim": "#d7383b",
+                    "on-primary-fixed": "#00452d",
+                    "primary": "#69f6b8",
+                    "on-primary": "#005a3c",
+                    "outline-variant": "#484847",
+                    "on-error": "#490006",
+                    "on-primary-container": "#002919",
+                    "tertiary-dim": "#fb7185",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "on-secondary": "#003047",
+                    "inverse-on-surface": "#565555",
+                    "secondary-fixed": "#a4d8ff",
+                    "surface-tint": "#69f6b8",
+                    "primary-container": "#06b77f",
+                    "secondary-container": "#006591",
+                    "outline": "#767575",
+                    "surface-dim": "#0e0e0e",
+                    "secondary": "#34b5fa",
+                    "surface-container-lowest": "#000000",
+                    "on-background": "#ffffff",
+                    "background": "#0e0e0e",
+                    "on-secondary-fixed": "#003853",
+                    "on-primary-fixed-variant": "#006544",
+                    "primary-fixed": "#69f6b8",
+                    "surface-container-high": "#20201f",
+                    "tertiary-fixed": "#ff909d",
+                    "surface": "#0e0e0e",
+                    "secondary-dim": "#17a8ec",
+                    "tertiary-fixed-dim": "#ff788b",
+                    "on-tertiary": "#5f001c",
+                    "tertiary-container": "#fb7185",
+                    "on-error-container": "#ffa8a3",
+                    "secondary-fixed-dim": "#81ccff",
+                    "surface-container": "#1a1a1a",
+                    "surface-container-low": "#131313",
+                    "surface-bright": "#2c2c2c",
+                    "inverse-surface": "#fcf9f8",
+                    "error": "#ff716c",
+                    "tertiary": "#ff8796",
+                    "inverse-primary": "#006d4a",
+                    "on-tertiary-fixed": "#39000d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px -3px rgba(105, 246, 184, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-emerald-400 cursor-pointer hover:scale-95 duration-200">science</span>
+<span class="material-symbols-outlined text-emerald-400 cursor-pointer hover:scale-95 duration-200">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" data-alt="Researcher Profile close-up portrait professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHQvVtjeJsCrlbkuzs71pQ3fpbMvUWU0UGzs09gPasGLKB7L9gTBaiRu6L7XoTwvyCNNQC7zf9z6Ui8F1rJn-MTw9-hagH7k6lS-kScDQ3LAwqNt-qQpECvIbZjw179QMaL_zO4B2F6P-mcqzVRYlG5UtLZ3-6HjBnyJ9O75u9B14QNb2ROrLn-nGDG9d3qm0MdUKeJnAg6YrWmUs0weoshtm3exNsiEBMg5SOGyQqwj0LNW5OU_ruWEycsvso7LxGbd8RggPRZS4L"/>
+</div>
+</div>
+</header>
+<div class="pt-16 min-h-screen">
+<!-- Main Content -->
+<main class="flex-1 w-full bg-surface min-h-full px-6 py-8 md:px-12">
+<!-- Header Section -->
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-4xl md:text-5xl font-extrabold font-headline text-on-surface tracking-tighter mb-2">Equipos de Laboratorio</h1>
+<p class="text-on-surface-variant max-w-xl">Gestión y reserva de instrumentación técnica de alta precisión para investigación avanzada.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-high border-b border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-64 transition-all duration-300" placeholder="Buscar equipo..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-2 mb-10 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-5 py-1.5 rounded-full bg-primary-container text-on-primary-container text-xs font-bold transition-all">Todos</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Microscopía</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Centrifugación</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Espectrometría</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Secuenciación</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Incubación</button>
+</div>
+<!-- Equipment Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-[4/3] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-end laboratory microscope with digital display in a clean dark research setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlA0l41KJ1vxahHB1Txa4MegC-WB2BBBSJdcc237nJ5Y3TY4DEvSVFjFCt7NNyunzS_Xqv19mzhc3QdX2tdrVwbjWdaZpLmN19yKQPLWarzkF7ua2GGhUefb2568_XM4yhE_olBTUBQnjKUjn86qz6w4uF9YQ6FZ3TNNI4j2Im8rR8zRnKWsIlvHVKJF-mksUyQz6QV_icFMJHpUa9aIZJzOP9ycLVArHuwOQofqCcllEsVcEVI491y_8_jXneoYHklLx0ZZ-vtYOY"/>
+<div class="absolute top-3 right-3">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Disponible</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="mb-4">
+<p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">MIC-042-ALPHA</p>
+<h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Microscopio de Fluorescencia Z-500</h3>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Lab Central
+                                </span>
+<button class="bg-primary hover:bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 flex items-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_19}}'">
+                                    Pedir <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-[4/3] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern laboratory centrifuge machine high precision medical engineering equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGDkh5t9KHc7sBTIj3t8GRLfUevdI8gqzgfp2PfTo1gLyt5xZxmf5itptiPz1YMF_m1Xxo1kO2--Ob8VFCVsWLUTijIRV-pTCDaaX_XcHw9as5r8KH7qk20V_yIn4eFiUlKoOjNswZPIeS4qEpHqjpkYICOykzLVq9Wffx9Fr0wJe4AoZI-nI9Rw46waolNd0_jkKp45RHZGnBIoWzFvR-OuA7Hi5Nw1mswBc8d9i6QrRMYKZRyJxvtyDJGc1mhfkiOna3MAN4XQP0"/>
+<div class="absolute top-3 right-3">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Ocupado</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="mb-4">
+<p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">CEN-088-BETA</p>
+<h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Ultracentrífuga de Vacío Opti-X</h3>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Bio-Med A
+                                </span>
+<button class="bg-surface-container-highest text-on-surface-variant px-4 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed">
+                                    Próximamente
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10 active-glow">
+<div class="aspect-[4/3] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sleek silver laboratory equipment for mass spectrometry in a futuristic lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGKUhRzek-wqtFchj4AvY2uWzESuUjbg3u4j6dY1fpnsGE61v_NYO1g0PkM_O0B42AjFs1aKF2Cb9hrSCkMao-E1tHxPwyUpIkB4f4ih1EZG5v-2gjeboU8uon81tsEjFRRf-4gQkux3xfIJ-IZMuAaYONcfbKJkYuo9yFm_7dDqrSeMO8c2SBhOMcgyZ5pVlRrOOai2QVQFIgWyiuSXPROUr9WoLSfyjWwc0aHi76h1DTQTkzL6LJgWQZ-qzw1oM5vVad4OGRRpGj"/>
+<div class="absolute top-3 right-3">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Disponible</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="mb-4">
+<p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">SPE-112-GAMMA</p>
+<h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Espectrómetro de Masas NanoSync</h3>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Análisis III
+                                </span>
+<button class="bg-primary hover:bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 flex items-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_19}}'">
+                                    Pedir <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-[4/3] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="DNA sequencing machine in a clinical laboratory with blue technological lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMeNR8XB1kZoWQT0p9mUKsN3yvKjZraPlt_KCA90Z8rT_jop3e2MFgd9XDVsjhyFtNJGdKVUFD2Txi7rzGenBX-oD23cHeDv0XricAz-DPo_6bxVR7beZLsx3plDmk3YHA_fkecyKc7nfG_Cw-h7QbD_0afuCIAkKAUShlBbHintouaLLw_9uZn0UHn48s8rgpUg-GMI9bvt3STuYH-L0XuW1St1ua2xe0NqXbmXN3leLvlBNZ6ZW5KRKqkojqTOZtj18AU2V3WC98"/>
+<div class="absolute top-3 right-3">
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Mantenimiento</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="mb-4">
+<p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">SEQ-005-DELTA</p>
+<h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Secuenciador Genómico Ion-S5</h3>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Genética B
+                                </span>
+<button class="bg-surface-container-highest text-on-surface-variant px-4 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed">
+                                    En Revisión
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-[4/3] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Laboratory incubator for biological samples with precise digital control panel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfvq0Mr0wQ94r0_Mv3JQUtuVx-OUA3uuWLF0Y3lT7JUCKJJXEv1lwkRX5IVeBKZCq05CtNfrvTueKELnf26Hdbv5ZX5ijUeRlfAMuew9XpDpkmjsHHGCED7G3aLQQ-zOm3WynI0OmCOJh9QwKHXbsVgCoOzNl2Nn5IwNdvqeSmCnt6cQSWbaRY1QLiiG9WfFZsVbeZjvkTfOyDFJ_BWMqHK1JqF6hoHSuKl7lkQS5lN5RmtoUB7QrUi5LrCcsJCoOzOihXVgrIP_v7"/>
+<div class="absolute top-3 right-3">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Disponible</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="mb-4">
+<p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">INC-201-OMEGA</p>
+<h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Incubadora de CO2 PrecisionCell</h3>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Cultivos IV
+                                </span>
+<button class="bg-primary hover:bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 flex items-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_19}}'">
+                                    Pedir <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+<div class="aspect-[4/3] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chromatography equipment in a sterile environment with fluid pipes and sensors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw3wgDNy_IL79TVpCBmfn0qrINHjzjEWuYo7Xbc7VwHN-0hv-GOKm2spAYNsz6N1Mz0fcb2eOS9Ug6TsOpmKHRy8ISti7qvg527_farng1ONjlFAP_jShG3Y4AbyxCQGX9VakRmHrOGoln_cmL1dZ0JZZ-VYwRxSXI5sg-AMIZq6Q5w2YjOIPx_wVFt8FUBif4V6aLP6UQ91fVvid2IocDKxJ4rAyQHq2F8s2Kw-z8CPf7sqb5YW4f27y49jpIQUHADcehLVaFrtz7"/>
+<div class="absolute top-3 right-3">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Ocupado</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="mb-4">
+<p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">CHR-773-SIGMA</p>
+<h3 class="text-on-surface font-headline font-bold text-lg leading-tight">HPLC de Alta Resolución FlowMaster</h3>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Química II
+                                </span>
+<button class="bg-surface-container-highest text-on-surface-variant px-4 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed">
+                                    14:30 PM
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-neutral-900 border-t border-neutral-800 flex justify-around items-center px-4 z-50">
+<a class="flex flex-col items-center text-neutral-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center text-emerald-400" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-[10px]">Equipos</span>
+</a>
+<div class="flex items-center justify-center -translate-y-4">
+<button class="w-12 h-12 bg-primary rounded-full shadow-lg shadow-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center text-neutral-400" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-[10px]">Reservas</span>
+</a>
+<a class="flex flex-col items-center text-neutral-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Perfil</span>
+</a>
+</nav>
+</body></html>
+
+<!-- Booking Form -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#adaaaa",
+                      "surface-container": "#1a1a1a",
+                      "tertiary": "#ff8796",
+                      "surface-bright": "#2c2c2c",
+                      "surface-container-high": "#20201f",
+                      "secondary-fixed-dim": "#81ccff",
+                      "outline-variant": "#484847",
+                      "on-secondary-container": "#f3f8ff",
+                      "primary-dim": "#58e7ab",
+                      "error-dim": "#d7383b",
+                      "secondary-dim": "#17a8ec",
+                      "surface": "#0e0e0e",
+                      "on-secondary-fixed-variant": "#00567c",
+                      "on-tertiary": "#5f001c",
+                      "on-primary-container": "#002919",
+                      "on-primary-fixed-variant": "#006544",
+                      "error-container": "#9f0519",
+                      "inverse-primary": "#006d4a",
+                      "on-error": "#490006",
+                      "on-surface": "#ffffff",
+                      "primary": "#69f6b8",
+                      "tertiary-fixed-dim": "#ff788b",
+                      "tertiary-container": "#fb7185",
+                      "secondary-container": "#006591",
+                      "surface-variant": "#262626",
+                      "surface-tint": "#69f6b8",
+                      "surface-container-lowest": "#000000",
+                      "outline": "#767575",
+                      "on-secondary": "#003047",
+                      "on-tertiary-fixed": "#39000d",
+                      "background": "#0e0e0e",
+                      "secondary": "#34b5fa",
+                      "error": "#ff716c",
+                      "on-background": "#ffffff",
+                      "tertiary-dim": "#fb7185",
+                      "primary-fixed": "#69f6b8",
+                      "primary-fixed-dim": "#58e7ab",
+                      "on-primary-fixed": "#00452d",
+                      "on-tertiary-fixed-variant": "#760726",
+                      "inverse-on-surface": "#565555",
+                      "inverse-surface": "#fcf9f8",
+                      "on-primary": "#005a3c",
+                      "secondary-fixed": "#a4d8ff",
+                      "on-secondary-fixed": "#003853",
+                      "on-tertiary-container": "#490013",
+                      "tertiary-fixed": "#ff909d",
+                      "on-error-container": "#ffa8a3",
+                      "primary-container": "#06b77f",
+                      "surface-dim": "#0e0e0e",
+                      "surface-container-highest": "#262626",
+                      "surface-container-low": "#131313"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .primary-glow-button {
+            background: linear-gradient(135deg, #69f6b8 0%, #10b981 100%);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #69f6b8 !important;
+            box-shadow: 0 0 0 2px rgba(105, 246, 184, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-emerald-400 font-manrope tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-emerald-400 cursor-pointer hover:scale-95 duration-200">science</span>
+<span class="material-symbols-outlined text-emerald-400 cursor-pointer hover:scale-95 duration-200">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/15 overflow-hidden">
+<img alt="Researcher Profile" data-alt="Close-up portrait of a professional laboratory researcher in a dark environment with teal accent lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARzx_wii74KSYq2_RT8pAMCeTrnrJiBjy26TOO5ufidZmrplEXFHJ-RlC8vM2ciQb8-y9iHACHXfyxU_lOZfk29CQlWU2BjuMv5fQ0ph3-oZk8LG0xpiFX5wvR3HiUb--_6h4jK8w74p_QBcA_RYHgMdiBrB9g1iBcix-ma1PdTl_AEdaKU49uOxkGQeSC_uJx8lE3L-57iHjm9ODwJc-lN0rfWT4jyQCcZsGHYEgdr26n8aQaV9ncynZd-1IjUiSew-A16cHHmqxY"/>
+</div>
+</div>
+</nav>
+<!-- Content Canvas -->
+<main class="pt-24 pb-12 px-4 md:px-8 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left: Lab Info & Stepper -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Lab Info Card -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-2xl">
+<div class="h-40 w-full relative">
+<img alt="Organic Chemistry Lab" class="w-full h-full object-cover" data-alt="Interior of a modern high-end organic chemistry laboratory with glass beakers, glowing green chemicals, and dark obsidian workstations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN_VgFrUjAdqso9zg1MAyl5647AwZv7htDWlmag_wgDJkyF0rPJjBeHKRMYJSA1ooqnWxwUvbIQSG9bx7tCnrjr2ExrZNdPLfTjRWwshg0ixri_89_rVTdC3pZJny-vodd5eClcCgvD6XZSk09C5vOw4icL0T7h0AtFdMgELNmc6WA07jTbR7NMuBQV3QPcYPHKralnzK55EAgz66VDIdPXm3HCKumvsuGTR5JahaZ155LDmQ5OZMGKl5oOND65-7jaHpKB4uGrSxa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="inline-block px-2 py-1 rounded bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider mb-2">Available</span>
+<h2 class="font-headline font-bold text-xl text-on-surface">Organic Chemistry</h2>
+</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">location_on</span>
+<span>Sector C • Floor 2 • Lab 204</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">groups</span>
+<span>Capacity: 24 Students</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">biotech</span>
+<span>Advanced Spectrometry available</span>
+</div>
+</div>
+</div>
+<!-- Stepper Component -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/10">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-6">Booking Progress</h3>
+<div class="space-y-6 relative">
+<!-- Step 1 -->
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-sm shadow-[0_0_15px_rgba(105,246,184,0.3)]">1</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold text-sm">Datos</span>
+<span class="text-on-surface-variant text-[11px]">Primary request details</span>
+</div>
+</div>
+<!-- Connector -->
+<div class="absolute left-4 top-8 bottom-16 w-[2px] bg-outline-variant/20 -z-0"></div>
+<!-- Step 2 -->
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant flex items-center justify-center font-bold text-sm">2</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-semibold text-sm">Horario</span>
+<span class="text-on-surface-variant/50 text-[11px]">Time and slot selection</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-outline-variant flex items-center justify-center font-bold text-sm">3</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-semibold text-sm">Confirmar</span>
+<span class="text-on-surface-variant/50 text-[11px]">Final verification</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Form Section -->
+<div class="lg:col-span-8 bg-surface-container rounded-xl p-8 shadow-2xl relative overflow-hidden">
+<!-- Subtle background accent -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="mb-10">
+<h1 class="font-headline font-extrabold text-3xl tracking-tight text-on-surface mb-2">Reserve Lab Space</h1>
+<p class="text-on-surface-variant max-w-md">Complete the technical requirements for your laboratory session. All fields marked with * are mandatory for verification.</p>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Propósito -->
+<div class="md:col-span-2">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-primary mb-2">Propósito de la reserva *</label>
+<select class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface appearance-none focus:border-primary transition-all">
+<option>Práctica de pregrado</option>
+<option>Investigación avanzada</option>
+<option>Taller de experimentación</option>
+<option>Examen práctico</option>
+</select>
+</div>
+<!-- Fecha -->
+<div class="space-y-1">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Fecha *</label>
+<input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface focus:border-primary transition-all" type="date"/>
+</div>
+<!-- Nº Estudiantes -->
+<div class="space-y-1">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Nº de estudiantes *</label>
+<input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary transition-all" placeholder="Max 24" type="number"/>
+</div>
+<!-- Hora Inicio -->
+<div class="space-y-1">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Hora inicio *</label>
+<input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface focus:border-primary transition-all" type="time"/>
+</div>
+<!-- Hora Fin -->
+<div class="space-y-1">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Hora fin *</label>
+<input class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface focus:border-primary transition-all" type="time"/>
+</div>
+<!-- Descripción -->
+<div class="md:col-span-2">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Descripción de la práctica *</label>
+<textarea class="w-full bg-surface-container-high border-b border-outline-variant py-3 px-0 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary transition-all resize-none" placeholder="Especifique los reactivos y equipos especiales requeridos..." rows="4"></textarea>
+</div>
+<!-- Actions -->
+<div class="md:col-span-2 flex items-center justify-end gap-4 mt-8 pt-8 border-t border-outline-variant/10">
+<button class="px-6 py-3 text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_21}}'" type="button">
+                        Cancelar
+                    </button>
+<button class="primary-glow-button px-10 py-3 rounded-lg text-on-primary-fixed font-bold text-sm shadow-xl hover:scale-[1.02] transition-transform flex items-center gap-2" onclick="window.location.href='{{DATA:SCREEN:SCREEN_18}}'" type="submit">
+                        Continuar
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</body></html>
+
+<!-- Solicitud de Equipo -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#ffffff",
+                        "primary-fixed-dim": "#58e7ab",
+                        "on-tertiary-fixed-variant": "#760726",
+                        "primary-dim": "#58e7ab",
+                        "on-surface-variant": "#adaaaa",
+                        "on-tertiary-container": "#490013",
+                        "surface-variant": "#262626",
+                        "error-container": "#9f0519",
+                        "surface-container-highest": "#262626",
+                        "on-secondary-container": "#f3f8ff",
+                        "error-dim": "#d7383b",
+                        "on-primary-fixed": "#00452d",
+                        "primary": "#69f6b8",
+                        "on-primary": "#005a3c",
+                        "outline-variant": "#484847",
+                        "on-error": "#490006",
+                        "on-primary-container": "#002919",
+                        "tertiary-dim": "#fb7185",
+                        "on-secondary-fixed-variant": "#00567c",
+                        "on-secondary": "#003047",
+                        "inverse-on-surface": "#565555",
+                        "secondary-fixed": "#a4d8ff",
+                        "surface-tint": "#69f6b8",
+                        "primary-container": "#06b77f",
+                        "secondary-container": "#006591",
+                        "outline": "#767575",
+                        "surface-dim": "#0e0e0e",
+                        "secondary": "#34b5fa",
+                        "surface-container-lowest": "#000000",
+                        "on-background": "#ffffff",
+                        "background": "#0e0e0e",
+                        "on-secondary-fixed": "#003853",
+                        "on-primary-fixed-variant": "#006544",
+                        "primary-fixed": "#69f6b8",
+                        "surface-container-high": "#20201f",
+                        "tertiary-fixed": "#ff909d",
+                        "surface": "#0e0e0e",
+                        "secondary-dim": "#17a8ec",
+                        "tertiary-fixed-dim": "#ff788b",
+                        "on-tertiary": "#5f001c",
+                        "tertiary-container": "#fb7185",
+                        "on-error-container": "#ffa8a3",
+                        "secondary-fixed-dim": "#81ccff",
+                        "surface-container": "#1a1a1a",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "inverse-surface": "#fcf9f8",
+                        "error": "#ff716c",
+                        "tertiary": "#ff8796",
+                        "inverse-primary": "#006d4a",
+                        "on-tertiary-fixed": "#39000d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">The Kinetic Laboratory</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 hover:text-emerald-300 transition-colors duration-300">
+<span class="material-symbols-outlined">science</span>
+</button>
+<button class="text-emerald-400 hover:text-emerald-300 transition-colors duration-300 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Researcher Profile" data-alt="Close-up portrait of a male researcher wearing professional glasses in a laboratory setting with soft blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNbn-odPSs1DOp8xx9zhsPOhJ7IxxI9wymeZLRNL7xXka0dABjajx0jji83xmTqVZyjem7hYcPFVow3hi2V-eQ9z01yYsErXXHM9GLy_DRtc1bSR_33tpmItonvHH6yRAJXgZ7vnaQi-FtSkMZy4WVwZFn4sVpoyi3DqvdpoU5kQDuKgtERPZRhJJ4WlwHCAh3x8qsmRC-m1PXLeiLdOMIRSYZ-NuQJXmw2TrG8Hp2lous7JMBYLbTyRtLH6ypEDJser6CMuV4oSab"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="pt-24 pb-12 px-6 max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
+<!-- Left Column: Context & Hero -->
+<div class="w-full md:w-5/12 space-y-6">
+<div class="relative h-64 rounded-xl overflow-hidden shadow-2xl">
+<img alt="Laboratory Equipment" class="w-full h-full object-cover grayscale-[0.2]" data-alt="High-tech laboratory equipment with precision sensors and digital displays in a dark moody scientific environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_HlC3dV7bjHCMk0yXdAtLoA8a6su7lDFZlWrRhThy9Dp7x3qt2urFDZ5lv1_5MKK6u3-Q4w_VaRLGZoOfZRs4WQuGxHJish9K-8Qy4FmlPesQiDIAUv6_zw8Yfx1oZ9dLQdTDIhfS6s0eh1H7ruEwrVv-ztLeoyQzUFZ4-fJHZE01VBSF2lUeqva930dcarmqXVFeodO9D1NGdGr7qxJk0nSK5En9uinLLepbRD3E9plnYw8YJO9y4_u9irvvQGKNGj4ScLWyLlqM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<span class="bg-primary-container text-on-primary-container text-xs font-bold px-2 py-1 rounded mb-2 inline-block">EQUIPMENT LOAN</span>
+<h1 class="text-3xl font-extrabold font-headline tracking-tighter leading-none">Solicitar Préstamo de Equipo</h1>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-emerald-400">
+<h3 class="text-primary font-bold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">info</span>
+                    Protocolo de Seguridad
+                </h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                    Todo equipo debe ser verificado por el encargado del laboratorio antes de su retiro. La integridad de las herramientas es responsabilidad exclusiva del solicitante durante el periodo de préstamo.
+                </p>
+</div>
+<!-- Lab Status Summary - Bento Style -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-4 rounded-lg">
+<div class="text-xs text-on-surface-variant mb-1 uppercase tracking-widest">Disponibilidad</div>
+<div class="text-2xl font-bold text-primary tracking-tight">84%</div>
+</div>
+<div class="bg-surface-container p-4 rounded-lg">
+<div class="text-xs text-on-surface-variant mb-1 uppercase tracking-widest">Tiempo Medio</div>
+<div class="text-2xl font-bold text-secondary tracking-tight">4.2d</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Form -->
+<main class="w-full md:w-7/12">
+<div class="bg-surface-container p-8 rounded-xl shadow-black/60 shadow-2xl">
+<form class="space-y-8">
+<!-- Laboratory Selection -->
+<div class="space-y-3">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Laboratorio de Origen</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 appearance-none focus:outline-none focus:border-primary transition-all duration-300">
+<option disabled="" selected="" value="">Seleccione un laboratorio</option>
+<option>Kinetic Physics Lab A-1</option>
+<option>Molecular Biology Hub</option>
+<option>Electronics &amp; Prototyping</option>
+<option>Advanced Robotics Wing</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Date Range Selection -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-3">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Fecha de Préstamo</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 focus:outline-none focus:border-primary transition-all duration-300" type="date"/>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Fecha de Devolución</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 focus:outline-none focus:border-primary transition-all duration-300" type="date"/>
+</div>
+</div>
+</div>
+<!-- Equipment Reason -->
+<div class="space-y-3">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Motivo del Préstamo</label>
+<textarea class="w-full bg-surface-container-high border-b-2 border-outline-variant text-on-surface py-3 px-1 focus:outline-none focus:border-primary transition-all duration-300 resize-none" placeholder="Describa el proyecto o actividad técnica..." rows="4"></textarea>
+</div>
+<!-- Policy Warning -->
+<div class="p-4 bg-tertiary/10 border border-tertiary/20 rounded-lg flex gap-4">
+<span class="material-symbols-outlined text-tertiary shrink-0">warning</span>
+<div class="space-y-1">
+<p class="text-sm font-bold text-tertiary">Nota Importante sobre Devoluciones</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                El incumplimiento de la fecha de retorno incurrirá en la suspensión temporal de privilegios de préstamo. Equipos dañados deben ser reportados inmediatamente para evitar cargos adicionales.
+                            </p>
+</div>
+</div>
+<!-- Submission Actions -->
+<div class="flex flex-col md:flex-row items-center gap-4 pt-4">
+<a class="w-full md:flex-1 bg-primary text-on-primary font-bold py-4 rounded-lg flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-[0.98] shadow-lg shadow-primary/20" href="{{DATA:SCREEN:SCREEN_18}}">
+<span>Confirmar Solicitud</span>
+<span class="material-symbols-outlined">send</span>
+</a>
+<a class="w-full md:w-auto px-8 py-4 border border-outline-variant text-on-surface-variant font-medium rounded-lg hover:bg-surface-container-highest transition-all duration-200 flex items-center justify-center" href="{{DATA:SCREEN:SCREEN_16}}">
+                            Cancelar
+                        </a>
+</div>
+</form>
+</div>
+</main>
+</div>
+<!-- Footer Stats / Details -->
+<footer class="mt-auto border-t border-outline-variant/10 bg-surface-container-low py-12 px-6">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+<div>
+<h4 class="font-headline font-bold text-emerald-400 mb-4">Kinetic Laboratory v1.0</h4>
+<p class="text-on-surface-variant text-sm">Sistema centralizado para la gestión de recursos de investigación de alta precisión.</p>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-4">Soporte Técnico</h4>
+<ul class="text-sm text-on-surface-variant space-y-2">
+<li class="flex items-center gap-2 hover:text-emerald-400 cursor-pointer transition-colors"><span class="material-symbols-outlined text-base">help_outline</span> Centro de Ayuda</li>
+<li class="flex items-center gap-2 hover:text-emerald-400 cursor-pointer transition-colors"><span class="material-symbols-outlined text-base">mail</span> Contactar Administrador</li>
+</ul>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="text-right">
+<div class="text-xs text-on-surface-variant font-medium mb-1">PROYECTO ACTIVO</div>
+<div class="text-lg font-extrabold tracking-tighter text-on-surface uppercase">NVIDIA-OMNIVERSE-ALPHA</div>
+</div>
+</div>
+</div>
+</footer>
+<!-- SideNavBar (Suppressed for transactional screen, using TopNavBar logic per hierarchy) -->
+</body></html>
+
+<!-- Inventario General -->
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventario General - The Kinetic Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#ffffff",
+                      "primary-fixed-dim": "#58e7ab",
+                      "on-tertiary-fixed-variant": "#760726",
+                      "primary-dim": "#58e7ab",
+                      "on-surface-variant": "#adaaaa",
+                      "on-tertiary-container": "#490013",
+                      "surface-variant": "#262626",
+                      "error-container": "#9f0519",
+                      "surface-container-highest": "#262626",
+                      "on-secondary-container": "#f3f8ff",
+                      "error-dim": "#d7383b",
+                      "on-primary-fixed": "#00452d",
+                      "primary": "#69f6b8",
+                      "on-primary": "#005a3c",
+                      "outline-variant": "#484847",
+                      "on-error": "#490006",
+                      "on-primary-container": "#002919",
+                      "tertiary-dim": "#fb7185",
+                      "on-secondary-fixed-variant": "#00567c",
+                      "on-secondary": "#003047",
+                      "inverse-on-surface": "#565555",
+                      "secondary-fixed": "#a4d8ff",
+                      "surface-tint": "#69f6b8",
+                      "primary-container": "#06b77f",
+                      "secondary-container": "#006591",
+                      "outline": "#767575",
+                      "surface-dim": "#0e0e0e",
+                      "secondary": "#34b5fa",
+                      "surface-container-lowest": "#000000",
+                      "on-background": "#ffffff",
+                      "background": "#0e0e0e",
+                      "on-secondary-fixed": "#003853",
+                      "on-primary-fixed-variant": "#006544",
+                      "primary-fixed": "#69f6b8",
+                      "surface-container-high": "#20201f",
+                      "tertiary-fixed": "#ff909d",
+                      "surface": "#0e0e0e",
+                      "secondary-dim": "#17a8ec",
+                      "tertiary-fixed-dim": "#ff788b",
+                      "on-tertiary": "#5f001c",
+                      "tertiary-container": "#fb7185",
+                      "on-error-container": "#ffa8a3",
+                      "secondary-fixed-dim": "#81ccff",
+                      "surface-container": "#1a1a1a",
+                      "surface-container-low": "#131313",
+                      "surface-bright": "#2c2c2c",
+                      "inverse-surface": "#fcf9f8",
+                      "error": "#ff716c",
+                      "tertiary": "#ff8796",
+                      "inverse-primary": "#006d4a",
+                      "on-tertiary-fixed": "#39000d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .signature-button {
+            background: linear-gradient(135deg, #69f6b8 0%, #06b77f 100%);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<div class="flex flex-col min-w-0 w-full">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 z-50 h-16 bg-neutral-950/80 backdrop-blur-xl shadow-2xl shadow-black/40 flex justify-between items-center px-6">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-lg">search</span>
+<input class="w-full bg-neutral-900 border-none rounded-lg py-2 pl-10 pr-4 text-sm text-on-surface-variant focus:ring-1 focus:ring-emerald-400 placeholder:text-neutral-600 transition-all" placeholder="Search equipment, labs, or researchers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-neutral-400 hover:text-emerald-400 transition-colors">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</button>
+<button class="p-2 text-neutral-400 hover:text-emerald-400 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border border-neutral-950"></span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-neutral-800">
+<img alt="Researcher Profile" class="w-full h-full object-cover" data-alt="close up headshot of professional researcher in laboratory lighting with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcaqFRoFPn2MzaVRIw1pLdCCTDwUvirzIsJyw8vSb1bfcHU_4nfl2B1_ypGSF5gb1NiVtOJeSIsWdofwWww4JBg6NgoU24p7MKWOplPcTRerEAtmBgpuf0Nln8GL64oNHTUboijGGi8Y7ArlFjVNWSvDUKGoUsSlg_iAbZ4dcys7F3YbPKg5JbVW8xFWxdAkPSTotrf1u_QpB1ENCuoOhe3oSY1txRTVl8Qx5LWDreD-HUtW5w6MXLsCZunESzldg-Hojedrq9gGZj"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="mt-16 p-8 flex-1">
+<!-- Header Section -->
+<div class="mb-8">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tighter text-on-surface mb-2">Inventario General</h1>
+<p class="text-on-surface-variant text-sm font-body">Manage and monitor precision equipment status across all laboratory sectors.</p>
+</div>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-emerald-400/30 text-emerald-400 hover:bg-emerald-400/5 transition-all font-semibold text-sm">
+<span class="material-symbols-outlined">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- Total Equipment -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-emerald-400/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-neutral-800 rounded-lg text-neutral-400 group-hover:text-emerald-400 transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="text-[10px] text-neutral-500 font-bold uppercase tracking-widest">Global Status</span>
+</div>
+<h3 class="text-3xl font-extrabold text-on-surface mb-1">1,284</h3>
+<p class="text-sm text-on-surface-variant font-medium">Total Equipment Units</p>
+</div>
+<!-- Available -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-emerald-400/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="text-[10px] text-primary/70 font-bold uppercase tracking-widest">Operational</span>
+</div>
+<h3 class="text-3xl font-extrabold text-primary mb-1">942</h3>
+<p class="text-sm text-on-surface-variant font-medium">Available for Booking</p>
+</div>
+<!-- Loaned -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-secondary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sync_alt</span>
+</div>
+<span class="text-[10px] text-secondary/70 font-bold uppercase tracking-widest">In Use</span>
+</div>
+<h3 class="text-3xl font-extrabold text-secondary mb-1">267</h3>
+<p class="text-sm text-on-surface-variant font-medium">Currently Loaned</p>
+</div>
+<!-- Maintenance -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 group hover:border-tertiary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+<span class="text-[10px] text-tertiary/70 font-bold uppercase tracking-widest">Restricted</span>
+</div>
+<h3 class="text-3xl font-extrabold text-tertiary mb-1">75</h3>
+<p class="text-sm text-on-surface-variant font-medium">Under Maintenance</p>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
+<!-- Table Filters -->
+<div class="p-4 border-b border-outline-variant/10 flex flex-wrap gap-4 items-center justify-between">
+<div class="flex gap-2">
+<button class="px-4 py-1.5 rounded-full bg-emerald-400 text-on-primary-container text-xs font-bold transition-all">All</button>
+<button class="px-4 py-1.5 rounded-full bg-neutral-800 text-on-surface-variant text-xs font-medium hover:bg-neutral-700 transition-all">Optics</button>
+<button class="px-4 py-1.5 rounded-full bg-neutral-800 text-on-surface-variant text-xs font-medium hover:bg-neutral-700 transition-all">Analysis</button>
+<button class="px-4 py-1.5 rounded-full bg-neutral-800 text-on-surface-variant text-xs font-medium hover:bg-neutral-700 transition-all">Storage</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center text-xs text-on-surface-variant gap-2 border border-outline-variant/20 px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filters
+                        </div>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-neutral-900/50">
+<th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Equipment ID</th>
+<th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Equipment Name</th>
+<th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Category</th>
+<th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Last Check</th>
+<th class="px-6 py-4 text-[11px] font-bold text-neutral-500 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-neutral-800/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-emerald-400 font-bold">#OP-4829</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-neutral-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-neutral-400">magnification_small</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Digital Electron Microscope X1</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-neutral-800 px-2 py-1 rounded">Precision Optics</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                        AVAILABLE
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant italic">24 Oct, 2023</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-neutral-500 hover:text-emerald-400 hover:bg-emerald-400/10 rounded transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-neutral-800/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-emerald-400 font-bold">#AN-1102</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-neutral-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-neutral-400">science</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Centrifuge v8.4 (High Speed)</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-neutral-800 px-2 py-1 rounded">Material Analysis</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/20 text-secondary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        LOANED
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant italic">12 Nov, 2023</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-neutral-500 hover:text-emerald-400 hover:bg-emerald-400/10 rounded transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-neutral-800/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-emerald-400 font-bold">#ST-9921</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-neutral-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-neutral-400">ac_unit</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Cryogenic Storage Unit - B4</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-neutral-800 px-2 py-1 rounded">Chemical Storage</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        MAINTENANCE
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant italic">08 Nov, 2023</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-neutral-500 hover:text-emerald-400 hover:bg-emerald-400/10 rounded transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-neutral-800/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-emerald-400 font-bold">#OP-1150</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-neutral-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-neutral-400">visibility</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Spectrophotometer NanoSpec</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-neutral-800 px-2 py-1 rounded">Precision Optics</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        AVAILABLE
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant italic">19 Nov, 2023</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-neutral-500 hover:text-emerald-400 hover:bg-emerald-400/10 rounded transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-neutral-900/30 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Showing 4 of 1,284 entries</span>
+<div class="flex gap-2">
+<button class="p-2 rounded hover:bg-neutral-800 text-neutral-500 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-emerald-400 text-on-primary-container text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-800 text-neutral-400 text-xs font-medium">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-800 text-neutral-400 text-xs font-medium">3</button>
+<button class="p-2 rounded hover:bg-neutral-800 text-neutral-400">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 glass-panel border-t border-neutral-800/50 flex items-center justify-around z-50">
+<a class="flex flex-col items-center gap-1 text-emerald-400" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-neutral-500" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-[10px]">Labs</span>
+</a>
+<div class="-mt-8">
+<button class="w-12 h-12 signature-button rounded-full shadow-lg shadow-emerald-400/20 flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-neutral-500" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px]">Stock</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-neutral-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Settings</span>
+</a>
+</nav>
+</body></html>
+
+

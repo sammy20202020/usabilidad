@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LabSystem - [PAGE_TITLE]</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+    <div class="flex items-center gap-4">
+        <button id="menuToggle" type="button" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+    </div>
+    <div class="flex items-center gap-4">
+        <button type="button" class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+        <button type="button" class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+            <div class="text-right hidden sm:block">
+                <p class="text-sm font-bold leading-none" id="userName">Usuario</p>
+                <p class="text-xs text-on-surface-variant leading-none mt-1" id="userRole">Rol</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center border border-primary/20">
+                <span class="text-on-primary font-bold text-sm" id="userAvatar">U</span>
+            </div>
+        </div>
+        <button id="logoutBtn" type="button" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+        </button>
+    </div>
+</header>
+<div class="min-h-screen pt-16">
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+    <div class="flex flex-col h-full">
+        <div class="p-6 border-b border-neutral-800/50">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+                    <p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+                </div>
+                <button id="menuClose" type="button" class="text-neutral-400 hover:text-neutral-200 transition-colors" aria-label="Cerrar menú">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation"></nav>
+    </div>
+</aside>
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden" aria-hidden="true"></div>
+
+    <main class="p-6 md:p-10 max-w-7xl mx-auto">
+        <!-- PAGE_CONTENT -->
+    </main>
+</div>
+
+    <script src="../js/globalMenu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/roleNavigation.js"></script>
+    <!-- PAGE_SCRIPTS -->
+</body>
+</html>

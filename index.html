@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LabSystem - Login</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .obsidian-gradient {
+            background: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 100%);
+        }
+        .signature-button {
+            background: linear-gradient(to bottom right, #69f6b8, #06b77f);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(72, 72, 71, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary/30 min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+    <!-- Background Texture -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-primary/5 blur-[120px] rounded-full"></div>
+        <div class="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] bg-secondary/5 blur-[120px] rounded-full"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFd5IZ5kteNQWA6TKGgjOGWEIL6JrU6fRThiLS5ZZtKt8LGBclz2mhAzWvjqASREcSSRYCD9NrBj6Z4ApPXVvYgzeQe59OMg_Q3tTkWy8wxINdhnLM1CEqJz6ZJ00_iCC1_4BnNGzKt6T6-FIpHBEUDLcm5JFz0lBFUJWWR2JRa4_3sc82hgYDTZb7hbIKFJFIIIt4y4GeAJzODOKSTIuaivHY2h4t579_f_nsTiyeVhQQXSGmmtKW2O1Ua9gbiQ9qw_eIiPC0STS7");'></div>
+    </div>
+    
+    <!-- Login Shell -->
+    <main class="relative z-10 w-full max-w-[440px]">
+        <div class="surface-container rounded-xl shadow-2xl shadow-black/60 border border-outline-variant/10 overflow-hidden">
+            <!-- Header Section -->
+            <div class="px-10 pt-12 pb-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-surface-container-high border border-outline-variant/20 mb-6 shadow-lg shadow-black/20">
+                    <span class="material-symbols-outlined text-primary text-4xl" style="">biotech</span>
+                </div>
+                <h1 class="font-headline text-3xl font-extrabold tracking-tighter text-on-surface mb-2">LabSystem</h1>
+                <p class="text-on-surface-variant text-sm font-medium tracking-wide">Gestión de laboratorios universitarios</p>
+            </div>
+            
+            <!-- Form Section -->
+            <form id="loginForm" class="px-10 pb-12 space-y-6" method="POST">
+                <!-- Email Field -->
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] uppercase tracking-[0.1em] font-bold text-on-surface-variant ml-1" for="email">Correo Institucional</label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors duration-200 text-xl">mail</span>
+                        <input class="w-full h-12 bg-surface-container-high border-b border-outline-variant/30 focus:border-primary text-white pl-12 pr-4 transition-all duration-300 outline-none placeholder:text-white/60" id="email" name="email" placeholder="correo@universidad.edu" type="text" value="admin"/>
+                    </div>
+                </div>
+                
+                <!-- Password Field -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center px-1">
+                        <label class="block text-[11px] uppercase tracking-[0.1em] font-bold text-on-surface-variant" for="password">Contraseña</label>
+                        <a class="text-[11px] font-bold text-secondary hover:text-secondary-fixed transition-colors duration-200" href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors duration-200 text-xl">lock</span>
+                        <input class="w-full h-12 bg-surface-container-high border-b border-outline-variant/30 focus:border-primary text-white pl-12 pr-12 transition-all duration-300 outline-none placeholder:text-white/60" id="password" name="password" placeholder="••••••••" type="password"/>
+                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" type="button" onclick="togglePassword()">
+                            <span class="material-symbols-outlined text-xl" id="passwordToggle">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Remember Me -->
+                <div class="flex items-center space-x-2 pt-1">
+                    <input class="w-4 h-4 rounded border-outline-variant/50 bg-surface-container text-primary focus:ring-primary focus:ring-offset-surface" id="remember" type="checkbox"/>
+                    <label class="text-xs text-on-surface-variant font-medium select-none" for="remember">Recordar dispositivo</label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="signature-button w-full h-12 rounded-lg flex items-center justify-center space-x-2 group active:scale-[0.98] transition-transform duration-200 shadow-xl shadow-primary/10">
+                    <span class="text-on-primary-fixed font-bold tracking-tight">Iniciar sesión</span>
+                    <span class="material-symbols-outlined text-on-primary-fixed text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </form>
+            
+            <!-- Footer Section -->
+            <div class="bg-surface-container-low/50 py-6 px-10 border-t border-outline-variant/10 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                    <span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Nodos de Laboratorio Activos</span>
+                </div>
+                <a class="flex items-center space-x-1.5 text-[11px] font-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">
+                    <span class="material-symbols-outlined text-sm">help_outline</span>
+                    <span>SOPORTE TÉCNICO</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal de Selección de Perfil -->
+<div id="profileModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] hidden flex items-center justify-center p-4">
+    <div class="bg-surface-container rounded-xl shadow-2xl shadow-black/60 border border-outline-variant/10 w-full max-w-lg relative z-[10000]">
+        <div class="px-8 pt-8 pb-6">
+            <h2 class="text-2xl font-bold font-headline text-on-surface mb-2">Selecciona tu Perfil</h2>
+            <p class="text-on-surface-variant text-sm">Elige con qué rol deseas acceder al sistema</p>
+        </div>
+        <div class="px-8 pb-8 space-y-3">
+            <button class="profile-option w-full p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 hover:border-primary/50 rounded-lg flex items-center gap-4 transition-all duration-200 group cursor-pointer" data-role="student" data-email="admin">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-on-primary-fixed font-bold text-lg">
+                    <span class="material-symbols-outlined">school</span>
+                </div>
+                <div class="flex-1 text-left">
+                    <h3 class="font-bold text-on-surface">Estudiante</h3>
+                    <p class="text-sm text-on-surface-variant">Ver laboratorios, reservar y solicitar equipos</p>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+            </button>
+            <button class="profile-option w-full p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 hover:border-secondary/50 rounded-lg flex items-center gap-4 transition-all duration-200 group cursor-pointer" data-role="professor" data-email="admin">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-secondary to-tertiary flex items-center justify-center text-on-secondary-fixed font-bold text-lg">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <div class="flex-1 text-left">
+                    <h3 class="font-bold text-on-surface">Profesor</h3>
+                    <p class="text-sm text-on-surface-variant">Reservar laboratorios y programar prácticas</p>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors">arrow_forward</span>
+            </button>
+            <button class="profile-option w-full p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 hover:border-tertiary/50 rounded-lg flex items-center gap-4 transition-all duration-200 group cursor-pointer" data-role="admin" data-email="admin">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-tertiary to-error flex items-center justify-center text-on-tertiary-fixed font-bold text-lg">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                </div>
+                <div class="flex-1 text-left">
+                    <h3 class="font-bold text-on-surface">Administrador</h3>
+                    <p class="text-sm text-on-surface-variant">Gestionar inventario y aprobar reservas</p>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary transition-colors">arrow_forward</span>
+            </button>
+            <button class="profile-option w-full p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 hover:border-outline/50 rounded-lg flex items-center gap-4 transition-all duration-200 group cursor-pointer" data-role="technician" data-email="admin">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-surface-container-highest to-outline flex items-center justify-center text-on-surface font-bold text-lg">
+                    <span class="material-symbols-outlined">build</span>
+                </div>
+                <div class="flex-1 text-left">
+                    <h3 class="font-bold text-on-surface">Técnico</h3>
+                    <p class="text-sm text-on-surface-variant">Registrar mantenimiento y verificar equipos</p>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-outline transition-colors">arrow_forward</span>
+            </button>
+            <button class="profile-option w-full p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 hover:border-primary-dim/50 rounded-lg flex items-center gap-4 transition-all duration-200 group cursor-pointer" data-role="coordinator" data-email="admin">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary-dim to-secondary-dim flex items-center justify-center text-on-surface font-bold text-lg">
+                    <span class="material-symbols-outlined">analytics</span>
+                </div>
+                <div class="flex-1 text-left">
+                    <h3 class="font-bold text-on-surface">Coordinador</h3>
+                    <p class="text-sm text-on-surface-variant">Revisar reportes y supervisar recursos</p>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-dim transition-colors">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- System Message -->
+        <div class="mt-8 text-center px-4">
+            <p class="text-xs text-on-surface-variant/60 leading-relaxed italic">
+                El acceso a este sistema está restringido a personal y estudiantes autorizados. 
+                Toda actividad está siendo monitoreada bajo los protocolos de seguridad de la red universitaria.
+            </p>
+        </div>
+    </main>
+    
+    <!-- Decorative Image Panel (Hidden on Mobile) -->
+    <div class="fixed top-0 right-0 h-full w-[35%] hidden xl:block border-l border-outline-variant/10">
+        <div class="absolute inset-0 bg-neutral-950/40 z-10"></div>
+        <img alt="Modern research laboratory" class="w-full h-full object-cover object-center grayscale contrast-125 opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzuidPNZG5gT6s8szqpMQH27juS_Bev39wduU0TyEcuhJMixd4dy_EBW0gqEPN6dYIfFwlFlR4dyXwFT7GMlE2QIguw1xcaAk4YnATTWseNWiDnusncGL2NV5VeazEiYAzTHKTVdq6V2Y9tHIPTuXRc2fjrDkw032r82vEGqEEcuMwjH21-pxpxWP8yU1BOQ0sGki9YyCkLIqIdcqjepniy0cRGrdvWzG_jOB1172HFV4NLIE_0i9OfYOxgxuj-2apOImqxjwEavM6"/>
+        <div class="absolute bottom-12 left-12 right-12 z-20">
+            <div class="space-y-4">
+                <div class="h-1 w-24 bg-primary"></div>
+                <h2 class="font-headline text-4xl font-bold tracking-tighter max-w-xs leading-[1.1]">
+                    El Futuro de la Gestión de Investigación.
+                </h2>
+                <p class="text-on-surface-variant max-w-sm text-sm">
+                    Conecta, programa y analiza tus experimentos en todas las instalaciones universitarias con nuestra plataforma de precisión ingenieril.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+</body>
+</html>

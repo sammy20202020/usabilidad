@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Equipos de Laboratorio - The Kinetic Laboratory</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px -3px rgba(105, 246, 184, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full shadow-2xl shadow-black/40">
+<div class="flex items-center gap-4">
+<button id="menuToggle" class="text-emerald-400 hover:text-emerald-300 transition-colors p-2 rounded-lg hover:bg-emerald-400/10">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<span class="text-xl font-bold text-emerald-400 font-headline tracking-tighter">LabSystem</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors">science</button>
+<button class="text-emerald-400 material-symbols-outlined hover:text-emerald-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMGANuRKNRj-SioYoRa_AGhwvse_pXNe7IrLDsWyZyQ3rDKxlDm5vRDOQFzo9y8DVE6xSqVUwOWAZ4cDXuBIOqW4ONB-Scqu3uGedvahxSJgGOLPlZY9EBZ8J4Vh7O12tRoB03KmrXBpQqIeWMp28cvRU6VQukKPgMFrJkcC_9l7eTu27_BznsHsWak-aQ5RAJklWlPdohu829j0Xt9uSsI1Tz08jeTbcAcqFbaWgDHQcqipb6-9UzkNiigDT68w83GwYFzVESY8z"/>
+</div>
+<button id="logoutBtn" class="text-tertiary hover:text-tertiary-dim transition-colors duration-200 flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-tertiary/10">
+<span class="material-symbols-outlined">logout</span>
+<span class="hidden sm:inline text-sm">Cerrar Sesión</span>
+</button>
+</div>
+</header>
+<div class="min-h-screen pt-16">
+<!-- Menú Desplegable Móvil -->
+<aside id="sideNav" class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-neutral-900 border-r border-neutral-800/50 z-30 transform -translate-x-full transition-transform duration-300 ease-out hidden">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-neutral-800/50">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-emerald-400 font-bold text-lg font-headline tracking-tight">Menú de Navegación</h2>
+<p class="text-[10px] text-neutral-500 font-label uppercase tracking-widest">LabSystem v1.0</p>
+</div>
+<button id="menuClose" class="text-neutral-400 hover:text-neutral-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="roleNavigation">
+<!-- Las opciones se cargarán dinámicamente según el rol -->
+</nav>
+</div>
+</aside>
+<!-- Overlay para cerrar menú -->
+<div id="navOverlay" class="fixed inset-0 bg-black/50 z-20 hidden"></div>
+<!-- Main Content -->
+<main class="flex-1 bg-surface-container-low p-6 md:p-10 overflow-x-hidden">
+        <!-- Header Section -->
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold font-headline text-on-surface tracking-tighter mb-2">Equipos de Laboratorio</h1>
+                    <p class="text-on-surface-variant max-w-xl">Gestión y reserva de instrumentación técnica de alta precisión para investigación avanzada.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                        <input class="bg-surface-container-high border-b border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-64 transition-all duration-300" placeholder="Buscar equipo..." type="text"/>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+                <div class="flex flex-wrap gap-2 mb-10 overflow-x-auto pb-2 scrollbar-hide">
+                    <button class="px-5 py-1.5 rounded-full bg-primary-container text-on-primary-container text-xs font-bold transition-all">Todos</button>
+                    <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Microscopía</button>
+                    <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Centrifugación</button>
+                    <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Espectrometría</button>
+                    <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Secuenciación</button>
+                    <button class="px-5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all">Incubación</button>
+                </div>
+                
+                <!-- Equipment Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Card 1 -->
+                    <div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+                        <div class="aspect-[4/3] w-full relative overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlA0l41KJ1vxahHB1Txa4MegC-WB2BBBSJdcc237nJ5Y3TY4DEvSVFjFCt7NNyunzS_Xqv19mzhc3QdX2tdrVwbjWdaZpLmN19yKQPLWarzkF7ua2GGhUefb2568_XM4yhE_olBTUBQnjKUjn86qz6w4uF9YQ6FZ3TNNI4j2Im8rR8zRnKWsIlvHVKJF-mksUyQz6QV_icFMJHpUa9aIZJzOP9ycLVArHuwOQofqCcllEsVcEVI491y_8_jXneoYHklLx0ZZ-vtYOY"/>
+                            <div class="absolute top-3 right-3">
+                                <span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Disponible</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="mb-4">
+                                <p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">MIC-042-ALPHA</p>
+                                <h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Microscopio de Fluorescencia Z-500</h3>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between">
+                                <span class="text-on-surface-variant text-xs flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span> Lab Central
+                                </span>
+                                <button class="bg-primary hover:bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 flex items-center gap-2" onclick="window.location.href='equipment-request.html'">
+                                    Pedir <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-black/60 transition-all duration-300 border border-outline-variant/10">
+                        <div class="aspect-[4/3] w-full relative overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGDkh5t9KHc7sBTIj3t8GRLfUevdI8gqzgfp2PfTo1gLyt5xZxmf5itptiPz1YMF_m1Xxo1kO2--Ob8VFCVsWLUTijIRV-pTCDaaX_XcHw9as5r8KH7qk20V_yIn4eFiUlKoOjNswZPIeS4qEpHqjpkYICOykzLVq9Wffx9Fr0wJe4AoZI-nI9Rw46waolNd0_jkKp45RHZGnBIoWzFvR-OuA7Hi5Nw1mswBc8d9i6QrRMYKZRyJxvtyDJGc1mhfkiOna3MAN4XQP0"/>
+                            <div class="absolute top-3 right-3">
+                                <span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 rounded tracking-wide uppercase">Ocupado</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="mb-4">
+                                <p class="text-outline text-[10px] font-bold uppercase tracking-widest mb-1">CEN-088-BETA</p>
+                                <h3 class="text-on-surface font-headline font-bold text-lg leading-tight">Ultracentrífuga de Vacío Opti-X</h3>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between">
+                                <span class="text-on-surface-variant text-xs flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">location_on</span> Bio-Med A
+                                </span>
+                                <button class="bg-surface-container-highest text-on-surface-variant px-4 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed">
+                                    Próximamente
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-neutral-900 border-t border-neutral-800 flex justify-around items-center px-4 z-50">
+        <a class="flex flex-col items-center text-neutral-400" href="dashboard.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px]">Home</span>
+        </a>
+        <a class="flex flex-col items-center text-emerald-400" href="laboratories.html">
+            <span class="material-symbols-outlined">biotech</span>
+            <span class="text-[10px]">Equipos</span>
+        </a>
+        <div class="flex items-center justify-center -translate-y-4">
+            <button class="w-12 h-12 bg-primary rounded-full shadow-lg shadow-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-primary">add</span>
+            </button>
+        </div>
+        <a class="flex flex-col items-center text-neutral-400" href="my-bookings.html">
+            <span class="material-symbols-outlined">event_available</span>
+            <span class="text-[10px]">Reservas</span>
+        </a>
+        <a class="flex flex-col items-center text-neutral-400" href="#">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px]">Perfil</span>
+        </a>
+        <script src="../js/globalMenu.js"></script>
+        <script src="../js/main.js"></script>
+        <script src="../js/auth.js"></script>
+        <script src="../js/roleNavigation.js"></script>
+    </body>
+</html>
